@@ -13,10 +13,19 @@ return new class extends Migration
     {
         Schema::create('movimientos_asistencia', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('estudiante_id')->constrained('estudiantes')->onDelete('cascade');
+
+            $table->foreignId('estudiante_id')
+                ->constrained('estudiantes')
+                ->onDelete('cascade');
+
             $table->dateTime('fecha_hora'); // Fecha y hora exacta del movimiento
             $table->enum('tipo', ['entrada', 'salida']);
-            $table->string('semestre_academico')->nullable();
+            
+            $table->foreignId('semestre_id')
+                  ->nullable()
+                  ->constrained('semestres')
+                  ->nullOnDelete();
+
             $table->timestamps();
         });
     }

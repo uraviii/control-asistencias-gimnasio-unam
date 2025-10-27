@@ -1,3 +1,17 @@
+PARA PROBAR CON CELULAR:
+ip 192.168.31.210
+
+npm install && npm run dev -- --host
+php artisan serve --host=192.168.31.210
+
+npm run dev -- --host
+php artisan serve --host=192.168.31.210
+
+php artisan serve --host=192.168.31.210 --port=8000
+
+php artisan serve --host=0.0.0.0 --port=8000
+
+
 MODULOS:
 - login (inicio de sesion de usuario y recuperacion de contraseña)
 - Usuario (creacion por defecto, modificacion, mas)
@@ -22,6 +36,12 @@ php artisan make:migration create_semestres_table
 php artisan make:migration create_semestre_elegido_table
 php artisan make:migration create_movimientos_asistencia_table
 php artisan make:migration create_escuelas_table
+
+NUEVAS CONFIGURACIONES:
+php artisan make:migration create_roles_table
+php artisan make:model Role
+
+
 
 
 CREAR MODELOS:

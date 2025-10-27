@@ -7,11 +7,14 @@ SELECT*FROM semestres;
 SELECT*FROM asistencias;
 SELECT*FROM estudiantes;
 SELECT*FROM movimientos_asistencia;
+SELECT*FROM escuelas;
+SELECT*FROM roles;
 describe users;
 
 -- ALTER TABLE movimientos_asistencia
 -- CHANGE COLUMN `timestamp` `fecha_hora` DATETIME NOT NULL;
 
+INSERT INTO semestres (semestre) VALUES ("2025-2");
 
 INSERT INTO semestre_elegido (semestre_elegido) VALUES ("2025-2");
 INSERT INTO estudiantes (codigo_estudiante, dni, nombre, apellido, email, escuela_profesional, ciclo) 

@@ -17,7 +17,12 @@ return new class extends Migration
             $table->date('fecha_asistencia');
             $table->time('hora_entrada')->nullable();
             $table->time('hora_salida')->nullable();
-            $table->string('semestre_academico');   
+
+            $table->foreignId('semestre_id')
+                  ->nullable()
+                  ->constrained('semestres')
+                  ->nullOnDelete();  
+                  
             $table->timestamps();
         });
     }

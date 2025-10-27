@@ -25,11 +25,12 @@
                     <!-- Rol -->
                     <div class="col-span-1">
                         <label class="block text-sm">Rol</label>
-                        <select wire:model.defer="rol" class="w-full p-2 border rounded">
-                            <option value="0">Usuario</option>
-                            {{-- <option value="1">Administrador</option> --}}
+                        <select wire:model="role_id" class="w-full p-2 border rounded">
+                            @foreach($roles as $role)
+                                <option value="{{ $role->id }}">{{ $role->nombre }}</option>
+                            @endforeach
                         </select>
-                        @error('rol') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
+                        @error('role_id') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
                     </div>
 
                     <!-- Estado -->
@@ -45,7 +46,8 @@
                     <!-- Contraseña -->
                     <div class="col-span-1">
                         <label class="block text-sm">Contraseña</label>
-                        <input type="password" wire:model.defer="password" class="w-full p-2 border rounded" />
+                        <input type="password" wire:model.defer="password" class="w-full p-2 border rounded"
+                                placeholder="{{ $isEditing ? '(Dejar en blanco para no cambiar)' : '' }}" />
                         @error('password') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
                     </div>
 

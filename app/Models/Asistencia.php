@@ -21,4 +21,19 @@ class Asistencia extends Model
     {
         return $this->belongsTo(Estudiante::class);
     }
+
+    public function getInitialsAttribute(): string
+    {
+        $nombre = explode(' ', $this->nombre, 2);
+        $apellido = explode(' ', $this->apellido, 2);
+        $initials = '';
+        
+        if (isset($nombre[0][0])) {
+            $initials .= strtoupper($nombre[0][0]);
+        }
+        if (isset($apellido[0][0])) {
+            $initials .= strtoupper($apellido[0][0]);
+        }
+        return $initials ?: '?';
+    }
 }

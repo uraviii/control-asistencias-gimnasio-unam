@@ -15,9 +15,15 @@ class Estudiante extends Model
         'nombre',
         'apellido',
         'email',
-        'escuela_profesional',
+        'escuela_id',
         'ciclo',
+        'user_id',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function asistencias()
     {
@@ -27,6 +33,37 @@ class Estudiante extends Model
     public function movimientos()
     {
         return $this->hasMany(MovimientoAsistencia::class);
+    }
+
+    // En app/Models/Estudiante.php
+    public function escuela()
+    {
+        return $this->belongsTo(Escuela::class);
+    }
+
+    public function semestres()
+    {
+        return $this->belongsToMany(Semestre::class, 'inscripciones');
+    }
+
+    public function getInitialsAttribute(): string
+    {
+        $nombre = explode(' ', $this->nombre, 2);
+        $apellido = explode(' ', $this->apellido, 2);
+        
+        $initials = '';
+        
+        // Primera letra del primer nombre
+        if (isset($nombre[0][0])) {
+            $initials .= strtoupper($nombre[0][0]);
+        }
+        
+        // Primera letra del primer apellido
+        if (isset($apellido[0][0])) {
+            $initials .= strtoupper($apellido[0][0]);
+        }
+
+        return $initials ?: '?';
     }
 
 }

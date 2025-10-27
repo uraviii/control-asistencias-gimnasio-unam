@@ -38,6 +38,7 @@
             border-collapse: collapse;
             margin-top: 20px;
         }
+        .escuela-semestre { font-size: 0.9em; color: #555; }
     </style>
 </head>
 <body>
@@ -87,7 +88,7 @@
                 <td class="label">Periodo:</td>
                 <td>
                     @if(count($meses) > 0)
-                        {{ implode(', ', $meses) }} {{ count($años) > 0 ? implode(', ', $años) : '' }}
+                        {{ implode(', ', $meses->all()) }} {{ $años->isNotEmpty() ? implode(', ', $años->all()) : '' }}
                     @else
                         Todas las fechas
                     @endif
@@ -112,18 +113,34 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($movimientos as $mov)
+            @forelse($movimientos as $mov)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $mov->fecha_hora->format('d/m/Y H:i') }}</td>
-                <td>{{ $mov->estudiante->nombre }} {{ $mov->estudiante->apellido }}</td>
-                <td>{{ $mov->estudiante->escuela_profesional }}</td>
-                <td>{{ $mov->semestre_academico }}</td>
+                <td>{{ $mov->fecha_hora ? $mov->fecha_hora->format('d/m/Y H:i') : 'N/A' }}</td>
+                <td>
+                    {{ $mov->estudiante->nombre ?? 'Estudiante' }} {{ $mov->estudiante->apellido ?? 'Eliminado' }}
+                    {{-- <br><small class="escuela-semestre">{{ $mov->estudiante->codigo_estudiante ?? '' }}</small> --}}
+                </td>
+                
+                <td class="escuela-semestre">
+                    {{ $mov->estudiante->escuela->escuela ?? 'N/A' }}
+                </td>
+                
+                <td class="escuela-semestre">
+                    {{ $mov->semestre->semestre ?? 'N/A' }}
+                </td>
+                
                 <td style="color: {{ $mov->tipo === 'entrada' ? 'green' : 'red' }};">
-                    {{ ucfirst($mov->tipo) }}
+                    {{ ucfirst($mov->tipo ?? '?') }}
                 </td>
             </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="6" style="text-align: center; color: #777; padding: 20px;">
+                        No se encontraron registros para los filtros seleccionados.
+                    </td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 

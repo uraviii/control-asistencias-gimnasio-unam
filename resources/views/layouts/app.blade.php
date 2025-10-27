@@ -10,7 +10,6 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
         
         <script src="https://unpkg.com/lucide@latest"></script>
-        <script src="//unpkg.com/alpinejs" defer></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <!-- Scripts -->
@@ -21,17 +20,31 @@
         @livewireStyles
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
+        
+        <div x-data="{ sidebarOpen: false }" class="min-h-screen bg-gray-100">
 
-            <div class="fixed inset-y-0 left-0 w-64 bg-gray-800 text-white p-6 h-full z-50">
-                @include('partials.sidebar')  <!-- Aquí llamas al sidebar -->
+            <div x-show="sidebarOpen" @click="sidebarOpen = false" 
+                 class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden" 
+                 x-transition:enter="transition-opacity ease-out duration-300"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition-opacity ease-in duration-300"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 x-cloak>
             </div>
 
-            <!-- Contenedor de la página -->
-            <div class="flex-1 flex flex-col ml-64">
+            <div class="fixed inset-y-0 left-0 w-64 bg-slate-900 text-white h-full z-50
+                        transform transition-transform duration-300 ease-in-out
+                        -translate-x-full lg:translate-x-0"
+                 x-bind:class="{ 'translate-x-0': sidebarOpen }">
+                
+                @include('partials.sidebar') </div>
+
+            <div class="flex-1 flex flex-col lg:ml-64">
+                
                 <livewire:layout.navigation />
 
-                <!-- Page Heading -->
                 @isset($header)
                     <header class="bg-white shadow">
                         <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
@@ -40,16 +53,14 @@
                     </header>
                 @endisset
 
-                <!-- Page Content -->
                 <main>
                     {{ $slot }}
                 </main>
 
-                <!-- Footer -->
                 {{-- @include('partials.footer') --}}
             </div>
         </div>
         
         @livewireScripts
-    </body>
+        @stack('scripts') </body>
 </html>

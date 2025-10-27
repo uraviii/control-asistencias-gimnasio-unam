@@ -24,48 +24,93 @@ new #[Layout('layouts.guest')] class extends Component
     }
 }; ?>
 
-<div>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<div class="flex flex-col items-center min-h-screen pt-6 sm:pt-0 bg-gradient-to-br from-blue-100 via-white to-blue-50"> 
 
-    <form wire:submit="login">
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input wire:model="form.email" id="email" class="block mt-1 w-full" type="email" name="email" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('form.email')" class="mt-2" />
-        </div>
+    <!-- Logo UNAM -->
+    <div class="mb-6">
+        <a href="/" wire:navigate>
+            <!-- Asegúrate de que la ruta a tu logo sea correcta -->
+            <img src="{{ asset('img/UNAM.png') }}" alt="Logo UNAM" class="h-20 w-auto"> 
+        </a>
+    </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+    <!-- 
+      MEJORA: La Tarjeta del Formulario 
+      - Fondo blanco, bordes redondeados, sombra pronunciada.
+      - Padding generoso.
+    -->
+    <div class="w-full sm:max-w-md px-8 py-10 bg-white shadow-xl overflow-hidden sm:rounded-2xl border-t-4 border-blue-600">
 
-            <x-text-input wire:model="form.password" id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+        <!-- Título -->
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">
+            Iniciar Sesión
+        </h2>
 
-            <x-input-error :messages="$errors->get('form.password')" class="mt-2" />
-        </div>
+        <!-- Session Status (sin cambios) -->
+        <x-auth-session-status class="mb-4" :status="session('status')" />
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember" class="inline-flex items-center">
-                <input wire:model="form.remember" id="remember" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+        <form wire:submit="login" class="space-y-6">
+            <!-- Email Address -->
+            <div>
+                <x-input-label for="email" value="Correo Electrónico" class="text-gray-700"/>
+                <x-text-input wire:model="form.email" id="email" 
+                              class="block mt-1 w-full px-4 py-3 border-gray-300 rounded-lg shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50" 
+                              type="email" name="email" required autofocus autocomplete="username" 
+                              placeholder="tu.correo@ejemplo.com"/>
+                <x-input-error :messages="$errors->get('form.email')" class="mt-2 text-sm text-red-600" />
+            </div>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}" wire:navigate>
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+            <!-- Password -->
+            <div>
+                <x-input-label for="password" value="Contraseña" class="text-gray-700"/>
+                <x-text-input wire:model="form.password" id="password" 
+                              class="block mt-1 w-full px-4 py-3 border-gray-300 rounded-lg shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
+                              type="password" name="password" required autocomplete="current-password"
+                              placeholder="••••••••"/>
+                <x-input-error :messages="$errors->get('form.password')" class="mt-2 text-sm text-red-600" />
+            </div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between mt-4">
+                <label for="remember" class="inline-flex items-center">
+                    <input wire:model="form.remember" id="remember" type="checkbox" class="rounded border-gray-300 text-blue-600 shadow-sm focus:ring-blue-500" name="remember">
+                    <span class="ms-2 text-sm text-gray-600">Recordarme</span>
+                </label>
+
+                @if (Route::has('password.request'))
+                    <a class="underline text-sm text-blue-600 hover:text-blue-800 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" 
+                       href="{{ route('password.request') }}" wire:navigate>
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                @endif
+            </div>
+
+            <!-- Botón de Login -->
+            <div class="mt-6">
+                <!-- 
+                  MEJORA: Botón Primario Estilizado 
+                  - Usamos el componente x-primary-button pero le añadimos clases
+                    para hacerlo más grande, con gradiente y efectos.
+                -->
+                <x-primary-button class="w-full justify-center py-3 px-4 
+                                         bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 
+                                         text-white font-semibold rounded-lg shadow-md
+                                         focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500
+                                         transition duration-300 transform hover:scale-105">
+                    {{ __('Log in') }}
+                </x-primary-button>
+            </div>
+            
+            <!-- (Opcional) Link a Registro si lo tienes -->
+            {{-- <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600">
+                    ¿No tienes cuenta? 
+                    <a href="{{ route('register') }}" wire:navigate class="font-medium text-blue-600 hover:text-blue-500">
+                        Regístrate aquí
+                    </a>
+                </p>
+            </div> --}}
+            
+        </form>
+    </div>
 </div>

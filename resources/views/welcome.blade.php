@@ -5,58 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UNAM - Registro de Asistencias</title>
 
-    <!-- Fuentes -->
     <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 
-    <!-- Livewire Styles -->
     @livewireStyles
 
-    <!-- Vite (Tailwind CSS + JS) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="bg-gray-100 text-gray-800 font-sans antialiased">
-    <!-- Header institucional con fondo azul oscuro -->
-    <header class="bg-[#001F3F] shadow">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <h1 class="text-lg font-semibold text-white uppercase tracking-wide">
-                Universidad Nacional de Moquegua
-            </h1>
-            @if (Route::has('login'))
-                <div class="text-white">
-                    <livewire:welcome.navigation />
-                </div>
-            @endif
+<body class="bg-[#001F3F] text-gray-200 font-sans antialiased">
+
+    @if (Route::has('login'))
+        <div class="fixed top-4 right-6 z-10 text-white">
+            <livewire:welcome.navigation />
         </div>
-    </header>
+    @endif
 
-    <!-- Contenido principal -->
     <main class="flex items-center justify-center min-h-screen px-4">
+        
+        <livewire:asistencias.asistencias-registro />
 
-            <livewire:asistencias.asistencias-registro />
     </main>
 
-    <!-- Pie de página -->
-    <footer class="text-center py-6 text-sm text-gray-500">
-        Universidad Nacional de Moquegua &mdash; Oficina de Tecnología e Informática
-    </footer>
-
-    <!-- Livewire Scripts -->
     @livewireScripts
 
-    <!-- Script SweetAlert2 para mensajes Livewire -->
     <script>
         window.addEventListener('swal', event => {
-            const { title, text, icon } = event.detail[0];
+            // 'detail[0]' o 'detail' para compatibilidad
+            const detail = Array.isArray(event.detail) ? event.detail[0] : event.detail;
+
             Swal.fire({
-                title: title || 'Notificación',
-                text: text || '',
-                icon: icon || 'info',
-                timer: 2000,
-                showConfirmButton: false
+                toast: true, // ¡La clave!
+                position: 'top-end', // En la esquina superior derecha
+                icon: detail.icon || 'info',
+                title: detail.title || 'Notificación',
+                text: detail.text || '',
+                showConfirmButton: false,
+                timer: 3500, // 3.5 segundos
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                }
             });
         });
     </script>

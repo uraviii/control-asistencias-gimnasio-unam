@@ -16,17 +16,18 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        $this->call([
+            SemestreSeeder::class,
+            EscuelaSeeder::class,
+            RolesSeeder::class,
+        ]);
+        
         User::factory()->create([
             'name' => 'admin',
             'email' => 'admin@gmail.com',
             'password' => Hash::make('12345678'),
-            'rol' => 1,
+            'role_id' => 1,
             'is_active' => 1,
-        ]);
-
-        $this->call([
-            SemestreSeeder::class,
-            EscuelaSeeder::class,
         ]);
     }
 }

@@ -41,13 +41,15 @@
                     <div>
                         <label class="block text-sm">Escuela Profesional</label>
                         <select
-                            wire:model.defer="escuela_profesional"
+                            wire:model="escuela_id"
                             class="w-full p-2 border rounded"
                         >
-                            @foreach($escuelas as $escuela)
-                                <option value="{{ $escuela }}">{{ $escuela }}</option>
+                            <option value="">-- Seleccione --</option>
+                            @foreach($allEscuelas as $escuela)
+                                <option value="{{ $escuela->id }}">{{ $escuela->escuela }}</option>
                             @endforeach
                         </select>
+                        @error('escuela_id') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
                     </div>
 
                     <div>

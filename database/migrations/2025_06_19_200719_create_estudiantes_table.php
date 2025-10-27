@@ -18,8 +18,20 @@ return new class extends Migration
             $table->string('nombre');
             $table->string('apellido');
             $table->string('email')->unique();
-            $table->string('escuela_profesional');
+           
+            $table->foreignId('escuela_id')
+                  ->nullable()
+                  ->constrained('escuelas')
+                  ->nullOnDelete();
+
             $table->unsignedTinyInteger('ciclo')->nullable();
+
+            $table->foreignId('user_id')
+                  ->nullable()
+                  ->unique()
+                  ->constrained('users')
+                  ->nullOnDelete();
+
             $table->timestamps();
         });
     }

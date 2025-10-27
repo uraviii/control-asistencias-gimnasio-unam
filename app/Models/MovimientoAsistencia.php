@@ -15,7 +15,7 @@ class MovimientoAsistencia extends Model
         'estudiante_id',
         'fecha_hora',
         'tipo',
-        'semestre_academico',
+        'semestre_id',
     ];
 
     // app/Models/MovimientoAsistencia.php
@@ -27,5 +27,10 @@ class MovimientoAsistencia extends Model
     public function estudiante()
     {
         return $this->belongsTo(Estudiante::class);
+    }
+
+    public function semestre()
+    {
+        return $this->belongsTo(Semestre::class);
     }
 }
