@@ -41,6 +41,19 @@ NUEVAS CONFIGURACIONES:
 php artisan make:migration create_roles_table
 php artisan make:model Role
 
+php artisan make:model Inscripcion -m
+php artisan make:livewire Inscripciones/ListaInscripciones
+
+php artisan make:livewire Auth/ActivarCuenta
+
+php artisan make:livewire ModEstudiante/Dashboard/Dashboard
+php artisan make:livewire ModEstudiante/Reservas/MisReservas
+php artisan make:livewire ModEstudiante/Rutinas/MisRutinas
+php artisan make:livewire ModEstudiante/Historial/MiHistorial
+php artisan make:livewire ModEstudiante/Actividades/MiCalendario
+
+npm install --save @fullcalendar/core @fullcalendar/daygrid @fullcalendar/timegrid @fullcalendar/list @fullcalendar/interaction
+
 
 
 
@@ -103,8 +116,143 @@ escuelas profesionales
 
 
 
+FALTA:
+- modulo Estudiante
+- 
 
 
+-------------------------------------------------------------
+-------------------------------------------------------------
+-------------------------------------------------------------
+-------------------------------------------------------------
+npm install & npm run dev                       --> primer terminal
+npm run dev -- --host
+php artisan serve --host=0.0.0.0 --port=8000    --> segundo terminal
+
+
+http://192.168.61.87:8000/dashboard            /---- celular
+
+-------------------------------------------------------
+Tu Nuevo Flujo de Trabajo (Cuando Cambies de Red)
+Ahora, cada vez que te conectes a una red WiFi nueva y tu IP cambie (ej. a 192.168.1.100), solo tendrás que hacer 3 cambios:
+
+Detener los servidores.
+
+Cambiar la IP (192.168.61.87) en vite.config.js (en el bloque server.host).
+
+Cambiar la IP (192.168.61.87) en .env (en APP_URL).
+
+Cambiar la IP (192.168.61.87) en tu .ino (en serverPath).
+
+Ejecutar: php artisan config:clear.
+
+Reiniciar los servidores.
+npm install & npm run dev                       --> primer terminal
+php artisan serve --host=0.0.0.0 --port=8000    --> segundo terminal
+
+
+
+
+=================================================================
+
+app/Livewire/ModEstudiante/Dashboard/Dashboard.php
+app/Livewire/ModEstudiante/Calendario/MiCalendario.php
+app/Livewire/ModEstudiante/Historial/MiHistorial.php
+app/Livewire/ModEstudiante/Reservas/MisReservas.php
+app/Livewire/ModEstudiante/Rutinas/MisRutinas.php
+
+resources/views/livewire/mod-estudiante/dashboard/dashboard.blade.php
+resources/views/livewire/mod-estudiante/calendario/mi-calendario.blade.php
+resources/views/livewire/mod-estudiante/historial/mi-historial.blade.php
+resources/views/livewire/mod-estudiante/reservas/mis-reservas
+resources/views/livewire/mod-estudiante/rutinas/mis-rutinas
+
+=================================================================
+
+php artisan make:migration create_gym_management_tables
+php artisan migrate
+
+=================================================================
+Inscripciones / solo estudiantes con cuenta Activa
+TablaUser / mostrar estudiantes
+
+
+=================================================================
+
+Table: roles
+Columns:
+id bigint UN AI PK 
+nombre varchar(255) 
+descripcion varchar(255) 
+created_at timestamp 
+updated_at timestamp
+
+Table: users
+Columns:
+id bigint UN AI PK 
+name varchar(255) 
+email varchar(255) 
+email_verified_at timestamp 
+password varchar(255) 
+role_id bigint UN 
+is_active tinyint(1) 
+remember_token varchar(100) 
+created_at timestamp 
+updated_at timestamp
+
+Table: escuelas
+Columns:
+id bigint UN AI PK 
+escuela varchar(255) 
+created_at timestamp 
+updated_at timestamp
+
+Table: semestres
+Columns:
+id bigint UN AI PK 
+semestre varchar(255) 
+created_at timestamp 
+updated_at timestamp
+
+Table: estudiantes
+Columns:
+id bigint UN AI PK 
+codigo_estudiante bigint UN 
+dni int UN 
+nombre varchar(255) 
+apellido varchar(255) 
+email varchar(255) 
+escuela_id bigint UN 
+ciclo tinyint UN 
+user_id bigint UN 
+created_at timestamp 
+updated_at timestamp
+
+Table: movimientos_asistencia
+Columns:
+id bigint UN AI PK 
+estudiante_id bigint UN 
+fecha_hora datetime 
+tipo enum('entrada','salida') 
+semestre_id bigint UN 
+created_at timestamp 
+updated_at timestamp
+
+Table: semestre_elegido
+Columns:
+id bigint UN AI PK 
+semestre_elegido varchar(255) 
+created_at timestamp 
+updated_at timestamp
+
+Table: inscripciones
+Columns:
+id bigint UN AI PK 
+estudiante_id bigint UN 
+semestre_id bigint UN 
+estado varchar(255) 
+created_at timestamp 
+updated_at timestamp
 
 
 

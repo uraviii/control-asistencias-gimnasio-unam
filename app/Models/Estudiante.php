@@ -46,6 +46,11 @@ class Estudiante extends Model
         return $this->belongsToMany(Semestre::class, 'inscripciones');
     }
 
+    public function inscripciones() 
+    {
+        return $this->hasMany(Inscripcion::class);
+    }
+
     public function getInitialsAttribute(): string
     {
         $nombre = explode(' ', $this->nombre, 2);

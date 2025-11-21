@@ -1,0 +1,54 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Livewire\Actions\Logout;
+
+
+Route::view('/', 'welcome');
+
+// solo admin y entrenador
+use App\Http\Controllers\DashboardController;
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+Route::view('profile', 'profile')
+    ->middleware(['auth'])
+    ->name('profile');
+
+Route::middleware('web')->group(function () {
+    Route::get('/', fn () => view('welcome'))->name('home');
+    Route::post('/logout', Logout::class)->name('logout');
+});
+
+// Solo admin
+use App\Livewire\Users\UserTable;
+Route::get('/table', UserTable::class)->name('users.user-table');
+
+// admin y entrenador
+use App\Livewire\Asistencias\AsistenciasLista;
+Route::get('/asistencias', AsistenciasLista::class)->name('asistencias.asistencias-lista');
+
+// Solo admin
+use App\Livewire\Estudiantes\EstudiantesLista;
+Route::get('/estudiantes', EstudiantesLista::class)->name('estudiantes.estudiantes-lista');
+
+// admin y entrenador
+use App\Livewire\Reportes\ReportesAsistencias;
+Route::get('/reportes', ReportesAsistencias::class)->name('reportes.reportes-asistencias');
+
+// solo entrenador
+use App\Livewire\Inscripciones\ListaInscripciones;
+Route::get('/lista-inscripciones', ListaInscripciones::class)->name('inscripciones.lista-inscripciones');
+
+// todos, asi como esta, esta bien
+use App\Livewire\Auth\ActivarCuenta;
+Route::get('/activar-cuenta', ActivarCuenta::class)
+    ->middleware('guest')
+    ->name('activar.cuenta');
+
+// Solo estudiantes
+use App\Livewire\ModEstudiante\Dashboard\Dashboard as EstudianteDashboard;
+Route::get('/portal', EstudianteDashboard::class)
+    ->middleware(['auth'])
+    ->name('portal.dashboard');
+
+require __DIR__.'/auth.php';

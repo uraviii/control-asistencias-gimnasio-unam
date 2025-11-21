@@ -15,7 +15,14 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="bg-[#001F3F] text-gray-200 font-sans antialiased">
+<body class="bg-blue-200 text-gray-200 font-sans antialiased">
+
+{{-- <body class="text-gray-200 font-sans antialiased bg-cover bg-center bg-no-repeat" 
+      style="background-image: url('/img/fondo_gym2.gif');"> --}}
+
+
+
+
 
     @if (Route::has('login'))
         <div class="fixed top-4 right-6 z-10 text-white">

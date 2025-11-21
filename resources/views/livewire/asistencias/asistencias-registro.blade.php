@@ -44,7 +44,7 @@
                 <div>
                     <label for="entrada" class="block text-base font-medium text-gray-700 mb-2">DNI o Código del Estudiante</label>
                     <input
-                        type="password"
+                        type="number"
                         id="entrada"
                         wire:model="entrada"
                         placeholder="Ingresa tu código o DNI"

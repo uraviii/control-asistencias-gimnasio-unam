@@ -8,4 +8,9 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+
+    /* server: {
+        host: '192.168.61.87', // <-- ¡TU IP DE RED AQUÍ!
+        port: 5173,
+    } */
 });

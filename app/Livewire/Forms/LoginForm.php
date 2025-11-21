@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Validate;
+use App\Models\User;
 use Livewire\Form;
 
 class LoginForm extends Form
@@ -37,6 +38,25 @@ class LoginForm extends Form
                 'form.email' => trans('auth.failed'),
             ]);
         }
+
+        // --- ¡NUEVA VERIFICACIÓN DE ESTADO ACTIVO! ---
+        // Si las credenciales son correctas, obtenemos el usuario
+        $user = Auth::user();
+
+        // Verificamos si la columna 'is_active' es true (o 1)
+        if (!$user->is_active) {
+            // Si no está activo, lo deslogueamos inmediatamente
+            Auth::logout(); 
+            
+            // Aplicamos rate limiting igualmente (cuenta como intento fallido)
+            RateLimiter::hit($this->throttleKey());
+
+            // Lanzamos una excepción con un mensaje específico
+            throw ValidationException::withMessages([
+                'form.email' => 'Tu cuenta está inactiva. Contacta al administrador.',
+            ]);
+        }
+        // --- FIN DE LA VERIFICACIÓN ---
 
         RateLimiter::clear($this->throttleKey());
     }

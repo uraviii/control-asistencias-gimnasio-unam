@@ -4,6 +4,7 @@ use App\Livewire\Forms\LoginForm;
 use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
+use Illuminate\Support\Facades\Auth;
 
 new #[Layout('layouts.guest')] class extends Component
 {
@@ -20,7 +21,17 @@ new #[Layout('layouts.guest')] class extends Component
 
         Session::regenerate();
 
-        $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
+        // NUEVO
+        $user = Auth::user();
+        $defaultRouteName = 'dashboard';
+        if ($user && $user->esEstudiante()) {
+            $defaultRouteName = 'portal.dashboard'; // Ruta para Estudiantes
+        }
+        // FIN
+
+
+        $this->redirectIntended(default: route($defaultRouteName, absolute: false), navigate: true);
+        
     }
 }; ?>
 

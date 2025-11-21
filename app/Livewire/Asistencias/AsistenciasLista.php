@@ -5,10 +5,10 @@ namespace App\Livewire\Asistencias;
 use Livewire\Component;
 use App\Models\MovimientoAsistencia;
 use App\Models\Estudiante;
-use App\Models\Semestre; // ¡Importante!
+use App\Models\Semestre; //
 use Livewire\WithPagination;
-use Illuminate\Database\Eloquent\Builder; // ¡Importante!
-use Carbon\Carbon; // ¡Importante!
+use Illuminate\Database\Eloquent\Builder; //
+use Carbon\Carbon; //
 
 class AsistenciasLista extends Component
 {

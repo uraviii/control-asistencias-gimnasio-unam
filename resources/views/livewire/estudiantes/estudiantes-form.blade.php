@@ -1,87 +1,103 @@
-<div>
-@if($modalVisible)
-    <div class="fixed inset-0 bg-gray-500 bg-opacity-50 z-50 overflow-y-auto">
-        <div class="fixed inset-0 flex items-center justify-center">
-            <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-2xl">
-                <h2 class="text-xl font-bold mb-4">
-                    {{ $isEditing ? 'Editar Estudiante' : 'Agregar Estudiante' }}
-                </h2>
-                
-                <form wire:submit.prevent="save" class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm">Código</label>
-                        <input type="text" wire:model.defer="codigo_estudiante" class="w-full p-2 border rounded" />
-                        @error('codigo_estudiante') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
-                    </div>
+{{-- =================================== --}}
+{{-- MODAL PARA AGREGAR/EDITAR ESTUDIANTE --}}
+{{-- =================================== --}}
 
-                    <div>
-                        <label class="block text-sm">DNI</label>
-                        <input type="text" wire:model.defer="dni" class="w-full p-2 border rounded" />
-                        @error('dni') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
-                    </div>
+<div 
+    x-data="{ show: @entangle('showModal') }"
+    x-show="show"
+    x-on:keydown.escape.window="show = false"
+    x-transition:enter="ease-out duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="ease-in duration-200"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    style="display: none;" 
+>
+    {{-- Fondo oscuro --}}
+    <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" @click="show = false"></div>
 
-                    <div>
-                        <label class="block text-sm">Nombres</label>
-                        <input type="text" wire:model.defer="nombre" class="w-full p-2 border rounded" />
-                        @error('nombre') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-sm">Apellidos</label>
-                        <input type="text" wire:model.defer="apellido" class="w-full p-2 border rounded" />
-                        @error('apellido') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-sm">Email</label>
-                        <input type="email" wire:model.defer="email" class="w-full p-2 border rounded" />
-                        @error('email') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-sm">Escuela Profesional</label>
-                        <select
-                            wire:model="escuela_id"
-                            class="w-full p-2 border rounded"
-                        >
-                            <option value="">-- Seleccione --</option>
-                            @foreach($allEscuelas as $escuela)
-                                <option value="{{ $escuela->id }}">{{ $escuela->escuela }}</option>
-                            @endforeach
-                        </select>
-                        @error('escuela_id') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-sm">Ciclo</label>
-                        <input type="text" wire:model.defer="ciclo" class="w-full p-2 border rounded" />
-                        @error('ciclo') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
-                    </div>
-
-                    <!-- Botones -->
-                    <div class="col-span-2 flex justify-end gap-2 mt-4">
-                        <button wire:click="$set('modalVisible', false)" type="button" class="px-4 py-2 bg-gray-300 rounded">
-                            Cancelar
-                        </button>
-                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">
-                            {{ $isEditing ? 'Actualizar' : 'Guardar' }}
-                        </button>
-                    </div>
-                </form>
-            </div>
+    {{-- Contenido del Modal --}}
+    <div 
+        x-show="show"
+        x-transition:enter="ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave="ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+        x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        class="relative bg-white rounded-lg shadow-xl w-full max-w-2xl overflow-hidden"
+        @click.outside="show = false"
+    >
+        <div class="px-6 py-4 bg-gray-50 border-b flex justify-between items-center">
+            <h3 class="text-lg font-bold text-gray-900">
+                {{ $isEditing ? 'Editar Estudiante' : 'Nuevo Estudiante' }}
+            </h3>
+            <button @click="show = false" class="text-gray-400 hover:text-gray-600">&times;</button>
         </div>
-    </div>
-    <style> body { overflow: hidden; } </style>
-@endif
-</div>
 
-<script>
-    window.addEventListener('swal', event => {
-        Swal.fire({
-            title: event.detail.title,
-            icon: event.detail.icon,
-            showConfirmButton: true,
-            timer: 1500
-        });
-    });
-</script>
+        <form wire:submit.prevent="save">
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                {{-- Inputs --}}
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Código</label>
+                    <input type="text" wire:model="codigo_estudiante" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    @error('codigo_estudiante') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">DNI</label>
+                    <input type="text" wire:model="dni" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    @error('dni') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nombres</label>
+                    <input type="text" wire:model="nombre" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    @error('nombre') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Apellidos</label>
+                    <input type="text" wire:model="apellido" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    @error('apellido') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" wire:model="email" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    @error('email') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Escuela</label>
+                    <select wire:model="escuela_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">-- Seleccione --</option>
+                        @foreach($allEscuelas as $esc)
+                            <option value="{{ $esc->id }}">{{ $esc->escuela }}</option>
+                        @endforeach
+                    </select>
+                    @error('escuela_id') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Ciclo</label>
+                    <input type="number" wire:model="ciclo" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                    @error('ciclo') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+            </div>
+
+            <div class="bg-gray-50 px-6 py-4 flex justify-end space-x-3">
+                <button type="button" @click="show = false" class="px-4 py-2 bg-white border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                    Cancelar
+                </button>
+                <button type="submit" wire:loading.attr="disabled" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50">
+                    <span wire:loading.remove wire:target="save">{{ $isEditing ? 'Actualizar' : 'Guardar' }}</span>
+                    <span wire:loading wire:target="save">Guardando...</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

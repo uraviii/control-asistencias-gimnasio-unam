@@ -12,4 +12,11 @@ class Semestre extends Model
     protected $fillable = [
         'semestre',
     ];
+
+    public function estudiantes() {
+        return $this->belongsToMany(Estudiante::class, 'inscripciones');
+    }
+    public function inscripciones() {
+        return $this->hasMany(Inscripcion::class);
+    }
 }
