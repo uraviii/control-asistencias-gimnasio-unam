@@ -3,9 +3,9 @@
     {{-- Header y Botón Agregar --}}
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-3xl font-semibold text-gray-900">Gestión de Estudiantes</h1>
-        <button wire:click="create" class="px-5 py-2.5 bg-blue-600 text-white rounded-lg shadow-lg hover:bg-blue-700 transition transform hover:scale-105">
+        {{-- <button wire:click="create" class="px-5 py-2.5 bg-blue-600 text-white rounded-lg shadow-lg hover:bg-blue-700 transition transform hover:scale-105">
             <i class="fas fa-plus mr-2"></i> Agregar Estudiante
-        </button>
+        </button> --}}
     </div>
     
     {{-- Buscador y Filtros --}}

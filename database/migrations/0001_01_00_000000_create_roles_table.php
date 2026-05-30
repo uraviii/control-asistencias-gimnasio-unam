@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('roles', function (Blueprint $table) {
-            $table->id(); // ID Auto-incremental (1, 2, 3...)
-            $table->string('nombre')->unique(); // Ej: "Administrador"
+            $table->id();
+            $table->string('nombre')->unique();
             $table->string('descripcion')->nullable();
             $table->timestamps();
         });

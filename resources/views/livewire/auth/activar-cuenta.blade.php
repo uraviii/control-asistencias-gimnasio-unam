@@ -16,6 +16,7 @@
         @if ($step == 1)
             <h2 class="text-2xl font-bold text-center ...">Activar Cuenta de Estudiante</h2>
             <p class="text-sm text-center text-gray-500 mb-8">Ingresa tus datos para verificar tu identidad.</p>
+            <p class="text-sm text-center text-gray-500 mb-8">Tu correo es tu primer nombre y tus iniciales de tus apellidos, todo junto y en minuscula.</p>
 
             <form wire:submit="verifyStudent" class="space-y-6">
                 {{-- DNI o Código --}}

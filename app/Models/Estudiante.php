@@ -71,4 +71,26 @@ class Estudiante extends Model
         return $initials ?: '?';
     }
 
+    protected static function booted()
+    {
+        // 1. Lógica de ACTUALIZACIÓN (Ya la tenías, la mantenemos)
+        static::updated(function ($estudiante) {
+            if ($estudiante->user && $estudiante->wasChanged(['nombre', 'apellido', 'email'])) {
+                $estudiante->user->updateQuietly([
+                    'name' => $estudiante->nombre . ' ' . $estudiante->apellido,
+                    'email' => $estudiante->email,
+                ]);
+            }
+        });
+
+        // 2. Lógica de ELIMINACIÓN (Estudiante -> User)
+        static::deleted(function ($estudiante) {
+             if ($estudiante->user) {
+                 // Usamos deleteQuietly() para que el usuario se borre 
+                 // SIN disparar su evento de vuelta hacia el estudiante.
+                 $estudiante->user->deleteQuietly();
+             }
+        });
+    }
+
 }

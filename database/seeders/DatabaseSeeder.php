@@ -20,14 +20,19 @@ class DatabaseSeeder extends Seeder
             SemestreSeeder::class,
             EscuelaSeeder::class,
             RolesSeeder::class,
+            EquiposSeeder::class,
+            EstudiantesSeeder::class,
+            EjerciciosSeeder::class,
         ]);
         
-        User::factory()->create([
-            'name' => 'admin',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('admin'),
-            'role_id' => 1,
-            'is_active' => 1,
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@gmail.com'],   // campo para buscar
+            [
+                'name' => 'admin',
+                'password' => Hash::make('admin'),
+                'role_id' => 1,
+                'is_active' => 1,
+            ]
+        );
     }
 }

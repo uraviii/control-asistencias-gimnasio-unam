@@ -43,9 +43,23 @@
                         <span>Reportes</span>
                     </a>
                 </li>
+                <li>
+                    <a href="{{ route('entrenador.equipos') }}"
+                    class="flex items-center gap-x-3 p-3 rounded-lg transition {{ request()->routeIs('entrenador.equipos') ? 'bg-blue-600 text-white font-semibold' : 'hover:bg-slate-700' }}">
+                        <i class="fas fa-tools w-5 text-center"></i>
+                        <span>Inventario Equipos</span>
+                    </a>
+                </li>
             @endif
 
             @if(Auth::user()->esEntrenador())
+                <li>
+                    <a href="{{ route('entrenador.calendario') }}" 
+                    class="flex items-center gap-x-3 p-3 rounded-lg transition {{ request()->routeIs('entrenador.calendario') ? 'bg-blue-600 text-white font-semibold' : 'hover:bg-slate-700' }}">
+                        <i class="fas fa-calendar-alt w-5 text-center"></i> 
+                        <span>Mi Agenda</span>
+                    </a>
+                </li>
                 <li>
                     <a href="{{ route('inscripciones.lista-inscripciones') }}"
                        class="flex items-center gap-x-3 p-3 rounded-lg transition
@@ -66,7 +80,7 @@
                     <a href="{{ route('entrenador.actividades') }}" 
                     class="flex items-center gap-x-3 p-3 rounded-lg transition {{ request()->routeIs('entrenador.actividades') ? 'bg-blue-600 text-white font-semibold' : 'hover:bg-slate-700' }}">
                         <i class="fas fa-calendar-plus w-5 text-center"></i> 
-                        <span>Actividades/Clases</span>
+                        <span>Actividades</span>
                     </a>
                 </li>
                 <li>
@@ -94,6 +108,13 @@
 
             @if(Auth::user()->esEstudiante())
                 <li>
+                     <a href="{{ route('portal.mi-calendario') }}" class="flex items-center gap-x-3 p-3 rounded-lg transition hover:bg-slate-700
+                            {{ request()->routeIs('portal.mi-calendario') ? 'bg-blue-600 text-white font-semibold' : 'hover:bg-slate-700' }}">
+                          <i class="fas fa-calendar w-5 text-center"></i>
+                          <span>Mi Calendario</span>
+                     </a>
+                </li>
+                <li>
                      <a href="{{ route('portal.mis-reservas') }}" class="flex items-center gap-x-3 p-3 rounded-lg transition hover:bg-slate-700
                             {{ request()->routeIs('portal.mis-reservas') ? 'bg-blue-600 text-white font-semibold' : 'hover:bg-slate-700' }}">
                           <i class="fas fa-calendar-check w-5 text-center"></i>
@@ -105,13 +126,6 @@
                             {{ request()->routeIs('portal.mis-rutinas') ? 'bg-blue-600 text-white font-semibold' : 'hover:bg-slate-700' }}">
                           <i class="fas fa-dumbbell w-5 text-center"></i>
                           <span>Mi Rutina</span>
-                     </a>
-                </li>
-                <li>
-                     <a href="{{ route('portal.mi-calendario') }}" class="flex items-center gap-x-3 p-3 rounded-lg transition hover:bg-slate-700
-                            {{ request()->routeIs('portal.mi-calendario') ? 'bg-blue-600 text-white font-semibold' : 'hover:bg-slate-700' }}">
-                          <i class="fas fa-calendar w-5 text-center"></i>
-                          <span>Mi Calendario</span>
                      </a>
                 </li>
                 <li>

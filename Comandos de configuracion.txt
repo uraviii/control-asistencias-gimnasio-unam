@@ -151,6 +151,22 @@ npm install & npm run dev                       --> primer terminal
 php artisan serve --host=0.0.0.0 --port=8000    --> segundo terminal
 
 
+=================================================================
+
+Ejecutar por primera vez
+php artisan migrate:fresh --seed
+
+Para un solo seeder
+php artisan db:seed --class=EquiposSeeder
+
+
+PARA EJECUTAR TODO:
+php artisan migrate:fresh --seed
+
+TODOS LOS SEEDERS:
+php artisan db:seed
+
+
 
 
 =================================================================
@@ -174,85 +190,340 @@ php artisan migrate
 
 =================================================================
 Inscripciones / solo estudiantes con cuenta Activa
-TablaUser / mostrar estudiantes
+TablaUser / mostrar estudiantes filtros
 
 
 =================================================================
 
-Table: roles
-Columns:
-id bigint UN AI PK 
-nombre varchar(255) 
-descripcion varchar(255) 
-created_at timestamp 
-updated_at timestamp
+public function up(): void
+    {
+        Schema::create('roles', function (Blueprint $table) {
+            $table->id(); // ID Auto-incremental (1, 2, 3...)
+            $table->string('nombre')->unique(); // Ej: "Administrador"
+            $table->string('descripcion')->nullable();
+            $table->timestamps();
+        });
+    }
 
-Table: users
-Columns:
-id bigint UN AI PK 
-name varchar(255) 
-email varchar(255) 
-email_verified_at timestamp 
-password varchar(255) 
-role_id bigint UN 
-is_active tinyint(1) 
-remember_token varchar(100) 
-created_at timestamp 
-updated_at timestamp
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('roles');
+    }
 
-Table: escuelas
-Columns:
-id bigint UN AI PK 
-escuela varchar(255) 
-created_at timestamp 
-updated_at timestamp
+public function up(): void
+    {
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
+            
+            $table->foreignId('role_id')
+                  ->nullable()
+                  ->constrained('roles')
+                  ->onDelete('set null');
 
-Table: semestres
-Columns:
-id bigint UN AI PK 
-semestre varchar(255) 
-created_at timestamp 
-updated_at timestamp
+            $table->boolean('is_active')->default(true);
+            $table->rememberToken();
+            $table->timestamps();
+        });
 
-Table: estudiantes
-Columns:
-id bigint UN AI PK 
-codigo_estudiante bigint UN 
-dni int UN 
-nombre varchar(255) 
-apellido varchar(255) 
-email varchar(255) 
-escuela_id bigint UN 
-ciclo tinyint UN 
-user_id bigint UN 
-created_at timestamp 
-updated_at timestamp
+        Schema::create('password_reset_tokens', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token');
+            $table->timestamp('created_at')->nullable();
+        });
 
-Table: movimientos_asistencia
-Columns:
-id bigint UN AI PK 
-estudiante_id bigint UN 
-fecha_hora datetime 
-tipo enum('entrada','salida') 
-semestre_id bigint UN 
-created_at timestamp 
-updated_at timestamp
+        Schema::create('sessions', function (Blueprint $table) {
+            $table->string('id')->primary();
+            $table->foreignId('user_id')->nullable()->index();
+            $table->string('ip_address', 45)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->longText('payload');
+            $table->integer('last_activity')->index();
+        });
+    }
 
-Table: semestre_elegido
-Columns:
-id bigint UN AI PK 
-semestre_elegido varchar(255) 
-created_at timestamp 
-updated_at timestamp
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('users');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('sessions');
+    }
 
-Table: inscripciones
-Columns:
-id bigint UN AI PK 
-estudiante_id bigint UN 
-semestre_id bigint UN 
-estado varchar(255) 
-created_at timestamp 
-updated_at timestamp
+public function up(): void
+    {
+        Schema::create('escuelas', function (Blueprint $table) {
+            $table->id();
+            $table->string('escuela');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('escuelas');
+    }
+
+public function up(): void
+    {
+        Schema::create('semestres', function (Blueprint $table) {
+            $table->id();
+            $table->string('semestre');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('semestres');
+    }
+
+public function up(): void
+    {
+        Schema::create('estudiantes', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('codigo_estudiante')->unique();
+            $table->unsignedInteger('dni')->unique();
+            $table->string('nombre');
+            $table->string('apellido');
+            $table->string('email')->unique();
+           
+            $table->foreignId('escuela_id')
+                  ->nullable()
+                  ->constrained('escuelas')
+                  ->nullOnDelete();
+
+            $table->unsignedTinyInteger('ciclo')->nullable();
+
+            $table->foreignId('user_id')
+                  ->nullable()
+                  ->unique()
+                  ->constrained('users')
+                  ->nullOnDelete();
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('estudiantes');
+    }
+
+public function up(): void
+    {
+        Schema::create('semestre_elegido', function (Blueprint $table) {
+            $table->id();
+            $table->string('semestre_elegido')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('semestre_elegido');
+    }
+
+public function up(): void
+    {
+        Schema::create('movimientos_asistencia', function (Blueprint $table) {
+            $table->id();
+
+            $table->foreignId('estudiante_id')
+                ->constrained('estudiantes')
+                ->onDelete('cascade');
+
+            $table->dateTime('fecha_hora'); // Fecha y hora exacta del movimiento
+            $table->enum('tipo', ['entrada', 'salida']);
+            
+            $table->foreignId('semestre_id')
+                  ->nullable()
+                  ->constrained('semestres')
+                  ->nullOnDelete();
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('movimientos_asistencia');
+    }
+
+public function up(): void
+    {
+        Schema::create('inscripciones', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('estudiante_id')->constrained('estudiantes')->cascadeOnDelete();
+            $table->foreignId('semestre_id')->constrained('semestres')->cascadeOnDelete();
+            $table->string('estado')->default('inscrito'); // ej: 'inscrito', 'retirado'
+            $table->timestamps();
+
+            // Evita duplicados
+            $table->unique(['estudiante_id', 'semestre_id']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('inscripciones');
+    }
+
+public function up(): void
+    {
+        // 1. TABLAS PARA ACTIVIDADES (CLASES GRUPALES)
+        
+        // La "Clase" en abstracto (Ej: "Spinning Mañana", "Yoga Avanzado")
+        Schema::create('actividades', function (Blueprint $table) {
+            $table->id();
+            $table->string('nombre'); // Ej: "Zumba"
+            $table->text('descripcion')->nullable();
+            $table->foreignId('entrenador_id')->constrained('users'); // El profe
+            $table->integer('cupo_maximo')->default(20);
+            $table->string('lugar')->nullable(); // Ej: "Sala 1", "Piscina"
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+        });
+
+        // Los horarios específicos (Ej: Los Lunes a las 10am)
+        Schema::create('horarios_actividad', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('actividad_id')->constrained('actividades')->cascadeOnDelete();
+            $table->tinyInteger('dia_semana'); // 1=Lunes, 7=Domingo
+            $table->time('hora_inicio');
+            $table->time('hora_fin');
+            $table->timestamps();
+        });
+
+        // Las reservas de los estudiantes
+        Schema::create('reservas', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('estudiante_id')->constrained('estudiantes')->cascadeOnDelete();
+            $table->foreignId('horario_actividad_id')->constrained('horarios_actividad')->cascadeOnDelete();
+            $table->date('fecha_reserva'); // Para qué fecha específica es la reserva
+            $table->string('estado')->default('reservado'); // reservado, asistio, cancelado
+            $table->timestamps();
+        });
 
 
+        // 2. TABLAS PARA RUTINAS (GYM)
+
+        // Catálogo de ejercicios (Biblioteca)
+        Schema::create('ejercicios', function (Blueprint $table) {
+            $table->id();
+            $table->string('nombre'); // Ej: "Press de Banca"
+            $table->string('grupo_muscular'); // Ej: "Pecho"
+            $table->string('video_url')->nullable(); // Link a YouTube opcional
+            $table->timestamps();
+        });
+
+        // La Rutina (Cabecera)
+        Schema::create('rutinas', function (Blueprint $table) {
+            $table->id();
+            $table->string('nombre'); // Ej: "Hipertrofia Semanal"
+            $table->text('descripcion')->nullable();
+            $table->foreignId('creado_por')->constrained('users'); // Entrenador que la diseñó
+            $table->timestamps();
+        });
+
+        // Detalle de la rutina (Qué ejercicios tiene)
+        Schema::create('rutina_ejercicio', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('rutina_id')->constrained('rutinas')->cascadeOnDelete();
+            $table->foreignId('ejercicio_id')->constrained('ejercicios')->cascadeOnDelete();
+            $table->unsignedTinyInteger('dia_semana')->default(1);
+            $table->string('series')->nullable(); // Ej: "4"
+            $table->string('repeticiones')->nullable(); // Ej: "10-12"
+            $table->string('descanso')->nullable(); // Ej: "90 seg"
+            $table->timestamps();
+        });
+
+        // Asignación (Qué estudiante tiene qué rutina)
+        Schema::create('asignacion_rutinas', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('estudiante_id')->constrained('estudiantes')->cascadeOnDelete();
+            $table->foreignId('rutina_id')->constrained('rutinas')->cascadeOnDelete();
+            $table->foreignId('asignado_por')->constrained('users'); // Entrenador
+            $table->date('fecha_inicio');
+            $table->date('fecha_fin')->nullable();
+            $table->boolean('activa')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('asignacion_rutinas');
+        Schema::dropIfExists('rutina_ejercicio');
+        Schema::dropIfExists('rutinas');
+        Schema::dropIfExists('ejercicios');
+        Schema::dropIfExists('reservas');
+        Schema::dropIfExists('horarios_actividad');
+        Schema::dropIfExists('actividades');
+    }
+
+public function up(): void
+    {
+        Schema::table('rutinas', function (Blueprint $table) {
+            // Esta columna define si la rutina la ven todos (true) o es privada para asignar (false)
+            $table->boolean('is_public')->default(false)->after('descripcion');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('rutinas', function (Blueprint $table) {
+            $table->dropColumn('is_public');
+        });
+    }
+
+public function up(): void
+    {
+        Schema::create('equipos', function (Blueprint $table) {
+            $table->id();
+            $table->string('nombre'); // Ej: Prensa 45
+            $table->string('categoria'); // Ej: Fuerza, Cardio
+            $table->string('marca')->nullable(); // Ej: LifeFitness
+            $table->enum('estado', ['operativo', 'mantenimiento', 'reparacion'])->default('operativo');
+            $table->text('notas_estado')->nullable(); // Ej: "Rueda trabada"
+            $table->date('fecha_adquisicion')->nullable();
+            $table->date('ultimo_mantenimiento')->nullable();
+            $table->string('imagen_url')->nullable(); // Opcional, para foto
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('equipos');
+    }
 

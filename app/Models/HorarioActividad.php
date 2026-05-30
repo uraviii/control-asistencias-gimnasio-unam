@@ -20,6 +20,11 @@ class HorarioActividad extends Model
         'hora_fin',
     ];
 
+    protected $casts = [
+        'hora_inicio' => 'datetime', 
+        'hora_fin' => 'datetime',
+    ];
+
     // Relación: Un horario pertenece a una Actividad
     public function actividad()
     {

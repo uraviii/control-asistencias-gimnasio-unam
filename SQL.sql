@@ -16,6 +16,7 @@ SELECT*FROM movimientos_asistencia;
 SELECT*FROM escuelas;
 SELECT*FROM roles;
 SELECT*FROM inscripciones;
+SELECT*FROM equipos;
 
 SELECT*FROM asignacion_rutinas;
 
@@ -30,4 +31,6 @@ INSERT INTO estudiantes (codigo_estudiante, dni, nombre, apellido, email, escuel
 VALUES (2021204073,75864498,"Erik","Ramos Arocutipa","erik@gmail.com","EPISI",8);
 INSERT INTO estudiantes (codigo_estudiante, dni, nombre, apellido, email, escuela_profesional, ciclo) 
 VALUES (2021204114,70116858,"Mia","Flores Vizcarra","mia@gmail.com","EPISI",8);
+
+
 

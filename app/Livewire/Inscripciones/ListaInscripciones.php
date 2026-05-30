@@ -78,7 +78,11 @@ class ListaInscripciones extends Component
                       ->orWhere('apellido', 'like', '%'.$this->searchModal.'%')
                       ->orWhere('dni', 'like', '%'.$this->searchModal.'%');
                 })
-                // Excluir los que YA están inscritos en este semestre
+                // 2. CONDICIÓN NUEVA: Debe tener Usuario y estar Activo
+                ->whereHas('user', function ($query) {
+                    $query->where('is_active', true); // O 1
+                })
+                // 3. Excluir los que YA están inscritos en este semestre
                 ->whereDoesntHave('inscripciones', function($q) {
                     $q->where('semestre_id', $this->semestreSeleccionadoId);
                 })
@@ -104,6 +108,17 @@ class ListaInscripciones extends Component
     {
         if (!$this->semestreSeleccionadoId) {
             $this->dispatch('swal', title: 'Error', text: 'Seleccione un semestre primero.', icon: 'error');
+            return;
+        }
+
+        $estudiante = Estudiante::with('user')->find($estudianteId);
+
+        if (!$estudiante || !$estudiante->user || !$estudiante->user->is_active) {
+            $this->dispatch('swal', 
+                title: 'No permitido', 
+                text: 'El estudiante no tiene un usuario activo en el sistema.', 
+                icon: 'error'
+            );
             return;
         }
 
