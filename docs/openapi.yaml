@@ -1,0 +1,100 @@
+openapi: 3.0.3
+info:
+  title: API de Asistencias - Gimnasio UNAM
+  description: >
+    Interfaz para que dispositivos externos (lectores de tarjeta) registren
+    entradas y salidas del gimnasio.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8000/api
+    description: Entorno local (Docker)
+
+paths:
+  /v1/asistencias:
+    post:
+      summary: Registra un movimiento de asistencia
+      description: >
+        Determina automáticamente si el movimiento es entrada o salida: el
+        primer marcaje del día es entrada y los siguientes alternan.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identificador]
+              properties:
+                identificador:
+                  type: string
+                  maxLength: 20
+                  description: DNI o código del estudiante
+                  example: "12345678"
+      responses:
+        '201':
+          description: Movimiento registrado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [id, tipo, fecha_hora, semestre, estudiante]
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      tipo:
+                        type: string
+                        enum: [entrada, salida]
+                        example: entrada
+                      fecha_hora:
+                        type: string
+                        format: date-time
+                        example: "2026-01-05T08:00:00+00:00"
+                      semestre:
+                        type: string
+                        nullable: true
+                        example: "2026-I"
+                      estudiante:
+                        type: object
+                        required: [id, codigo_estudiante, nombre, apellido]
+                        properties:
+                          id:
+                            type: integer
+                          codigo_estudiante:
+                            type: string
+                          nombre:
+                            type: string
+                          apellido:
+                            type: string
+        '404':
+          description: El identificador no corresponde a ningún estudiante
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message]
+                properties:
+                  message:
+                    type: string
+                    example: Estudiante no encontrado.
+        '422':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, errors]
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    properties:
+                      identificador:
+                        type: array
+                        items:
+                          type: string
