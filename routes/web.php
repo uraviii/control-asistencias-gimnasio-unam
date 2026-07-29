@@ -30,15 +30,22 @@ use App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador;
 Route::view('/', 'welcome')->name('home');
 
 // ===========================================
+// RUTAS DE AUTENTICACIÓN
+// ===========================================
+// auth.php define sus propios grupos de middleware ('guest' para login/registro,
+// 'auth' para verificación de email y confirmación de contraseña), así que NO
+// debe envolverse aquí en 'guest' — eso bloquearía a usuarios ya logueados.
+require __DIR__.'/auth.php';
+
+// ===========================================
 // RUTAS DE INVITADOS (Solo si NO estás logueado)
 // ===========================================
 Route::middleware('guest')->group(function () {
-    // Rutas de autenticación (Login, etc.)
-    require __DIR__.'/auth.php';
-
     // Activar cuenta de estudiante
     Route::get('/activar-cuenta', ActivarCuenta::class)->name('activar.cuenta');
 });
+
+// ... CODIGO RESTANTE ...
 
 // ===========================================
 // RUTAS AUTENTICADAS (Requieren Login - Middleware 'auth')

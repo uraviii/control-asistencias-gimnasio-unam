@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Livewire\Volt\Volt;
+use App\Models\Role; //  <--- CAMBIO: Para la prueba de autorización de roles
 
 test('login screen can be rendered', function () {
     $response = $this->get('/login');
@@ -43,8 +44,13 @@ test('users can not authenticate with invalid password', function () {
     $this->assertGuest();
 });
 
+// ... CODIGO RESTANTE ...
+
 test('navigation menu can be rendered', function () {
-    $user = User::factory()->create();
+    // El dashboard está restringido a los roles Administrador/Entrenador
+    // (ver routes/web.php), así que el usuario de prueba necesita ese rol.
+    $role = Role::create(['nombre' => 'Administrador', 'descripcion' => 'Acceso total al sistema']);
+    $user = User::factory()->create(['role_id' => $role->id]);
 
     $this->actingAs($user);
 
