@@ -57,6 +57,7 @@ class AsistenciasRegistro extends Component
         $ultimoMovimiento = MovimientoAsistencia::where('estudiante_id', $estudiante->id)
                             ->whereDate('fecha_hora', Carbon::today())
                             ->latest('fecha_hora')
+                            ->latest('id') // desempate: si dos marcas caen en el mismo segundo, gana la más reciente
                             ->first();
 
         $tipo = 'entrada';

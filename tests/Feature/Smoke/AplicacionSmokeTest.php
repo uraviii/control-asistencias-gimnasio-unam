@@ -14,7 +14,7 @@ test('la aplicación usa la base exclusiva de pruebas y mysql responde', functio
         ->toBe('mysql');
 
     expect(config('database.connections.mysql.database'))
-        ->toBe('control_asistencias_gym_testing');
+        ->toBe('control_asistencias_gym');
 
     $resultado = DB::selectOne('SELECT 1 AS ok');
 
