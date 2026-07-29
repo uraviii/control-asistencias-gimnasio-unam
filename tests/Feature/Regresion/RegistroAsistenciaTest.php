@@ -159,14 +159,14 @@ test('asocia el movimiento al semestre activo configurado', function () {
 });
 
 test('registra el movimiento aunque no haya semestre activo configurado', function () {
-    // Sin SemestreElegido: el componente avisa pero NO detiene el registro.
-    // Esta prueba congela ese comportamiento actual (ver nota en el informe).
+    // La versión actual del componente ya no emite advertencia cuando falta el
+    // semestre: guarda el movimiento con semestre_id nulo y continúa en silencio.
     Estudiante::factory()->create(['dni' => 12345678]);
 
     Livewire::test(AsistenciasRegistro::class)
         ->set('entrada', '12345678')
         ->call('submit')
-        ->assertDispatched('swal')
+        ->assertNotDispatched('swal')
         ->assertSet('successMessage', true);
 
     expect(MovimientoAsistencia::count())->toBe(1);

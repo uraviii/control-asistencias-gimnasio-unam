@@ -11,6 +11,9 @@ RUN apt-get update && apt-get install -y \
         default-mysql-client \
         curl \
     && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd zip \
+    && apt-get install -y $PHPIZE_DEPS \
+    && pecl install pcov \
+    && docker-php-ext-enable pcov \
     && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*

@@ -5,6 +5,9 @@ namespace App\Livewire\ModEstudiante\Reservas;
 use Livewire\Component;
 use App\Models\HorarioActividad;
 use App\Models\Reserva;
+use App\Models\Semestre;        // Agregado
+use App\Models\SemestreElegido; // Agregado
+use App\Models\Inscripcion;     // Agregado
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
@@ -65,62 +68,86 @@ class MisReservas extends Component
         $this->dispatch('swal', title: 'Reserva cancelada', icon: 'success');
     }
 
-    public function render()
+public function render()
     {
-        $estudianteId = Auth::user()->estudiante->id;
+        $estudiante = Auth::user()->estudiante;
         
-        // A. OBTENER MIS RESERVAS ACTIVAS (Sin cambios)
-        $misReservas = Reserva::with(['horario.actividad'])
-                        ->where('estudiante_id', $estudianteId)
-                        ->whereDate('fecha_reserva', '>=', Carbon::today())
-                        ->orderBy('fecha_reserva')
-                        ->get();
+        // --- 1. VALIDACIÓN DE INSCRIPCIÓN ---
+        $estaInscrito = false;
 
-        // B. GENERAR CALENDARIO (MODIFICADO)
+        // Obtenemos el nombre del semestre actual configurado en el sistema
+        $semestreActualNombre = SemestreElegido::latest()->value('semestre_elegido');
+        
+        if ($estudiante && $semestreActualNombre) {
+            // Buscamos el ID del semestre
+            $semestreActual = Semestre::where('semestre', $semestreActualNombre)->first();
+
+            if ($semestreActual) {
+                // Verificamos si existe la inscripción con estado 'inscrito'
+                $estaInscrito = Inscripcion::where('estudiante_id', $estudiante->id)
+                    ->where('semestre_id', $semestreActual->id)
+                    ->where('estado', 'inscrito') // <--- CLAVE: Solo 'inscrito'
+                    ->exists();
+            }
+        }
+
+        // Si NO está inscrito, retornamos la vista vacía inmediatamente para proteger datos
+        if (!$estaInscrito) {
+            return view('livewire.mod-estudiante.reservas.mis-reservas', [
+                'misReservas' => [],
+                'calendario' => [],
+                'estaInscrito' => false // Variable para mostrar alerta en Blade
+            ])->layout('layouts.app');
+        }
+
+        // --- 2. SI ESTÁ INSCRITO, CARGAMOS TODO EL CONTENIDO ---
+        
+        // A. MIS RESERVAS
+        $misReservas = Reserva::with(['horario.actividad'])
+            ->where('estudiante_id', $estudiante->id)
+            ->whereDate('fecha_reserva', '>=', Carbon::today())
+            ->orderBy('fecha_reserva')
+            ->get();
+
+        // B. CALENDARIO
         $calendario = [];
         $hoy = Carbon::today();
 
-        // CAMBIO 1: Aumentar el rango a 7 días (o los que quieras)
         for ($i = 0; $i < 7; $i++) { 
             $fecha = $hoy->copy()->addDays($i);
-            $diaSemana = $fecha->dayOfWeekIso; // 1=Lunes, 7=Domingo
+            $diaSemana = $fecha->dayOfWeekIso;
 
-            // Buscar horarios
             $horarios = HorarioActividad::with('actividad')
-                        ->where('dia_semana', $diaSemana)
-                        ->whereHas('actividad', function($q){ $q->where('is_active', true); })
-                        ->orderBy('hora_inicio')
-                        ->get()
-                        ->map(function($horario) use ($fecha, $estudianteId) {
-                            // Calcular cupos (Lógica igual)
-                            $ocupados = Reserva::where('horario_actividad_id', $horario->id)
-                                               ->whereDate('fecha_reserva', $fecha)
-                                               ->count();
-                            
-                            $reservadoPorMi = Reserva::where('horario_actividad_id', $horario->id)
-                                               ->whereDate('fecha_reserva', $fecha)
-                                               ->where('estudiante_id', $estudianteId)
-                                               ->exists();
+                ->where('dia_semana', $diaSemana)
+                ->whereHas('actividad', fn($q) => $q->where('is_active', true))
+                ->orderBy('hora_inicio')
+                ->get()
+                ->map(function($horario) use ($fecha, $estudiante) {
+                    // (Tu lógica de cupos se mantiene igual)
+                    $ocupados = Reserva::where('horario_actividad_id', $horario->id)
+                        ->whereDate('fecha_reserva', $fecha)->count();
+                    
+                    $reservadoPorMi = Reserva::where('horario_actividad_id', $horario->id)
+                        ->whereDate('fecha_reserva', $fecha)
+                        ->where('estudiante_id', $estudiante->id)->exists();
 
-                            $horario->cupos_libres = $horario->actividad->cupo_maximo - $ocupados;
-                            $horario->reservado_por_mi = $reservadoPorMi;
-                            $horario->fecha_especifica = $fecha->format('Y-m-d');
-                            
-                            return $horario;
-                        });
+                    $horario->cupos_libres = $horario->actividad->cupo_maximo - $ocupados;
+                    $horario->reservado_por_mi = $reservadoPorMi;
+                    $horario->fecha_especifica = $fecha->format('Y-m-d');
+                    return $horario;
+                });
 
-            // CAMBIO 2: Quitamos el 'if ($horarios->isNotEmpty())' 
-            // Agregamos el día al calendario SIEMPRE, tenga clases o no.
             $calendario[] = [
                 'fecha' => $fecha,
                 'dia_nombre' => $fecha->locale('es')->isoFormat('dddd D [de] MMMM'),
-                'clases' => $horarios // Esto puede estar vacío, y lo manejaremos en el Blade
+                'clases' => $horarios
             ];
         }
 
         return view('livewire.mod-estudiante.reservas.mis-reservas', [
             'misReservas' => $misReservas,
-            'calendario' => $calendario
+            'calendario' => $calendario,
+            'estaInscrito' => true // Confirmamos que puede ver
         ])->layout('layouts.app');
     }
 }

@@ -104,4 +104,36 @@ class User extends Authenticatable
         // Si no hay nombre, devuelve '?'
         return $initials ?: '?';
     }
+
+    protected static function booted()
+    {
+        // 1. Lógica de ACTUALIZACIÓN (Ya la tenías)
+        static::updated(function ($user) {
+            if ($user->estudiante && $user->wasChanged(['name', 'email'])) {
+                $parts = explode(' ', $user->name, 2);
+                $nombre = $parts[0];
+                $apellido = isset($parts[1]) ? $parts[1] : ''; 
+
+                $user->estudiante->updateQuietly([
+                    'email' => $user->email,
+                    'nombre' => $nombre,
+                    'apellido' => $apellido,
+                ]);
+            }
+        });
+
+        // 2. Lógica de ELIMINACIÓN (User -> Estudiante)
+        static::deleted(function ($user) {
+            // Verificamos si este usuario TIENE un perfil de estudiante
+            if ($user->estudiante) {
+                // Si existe, lo borramos silenciosamente para no crear bucle
+                $user->estudiante->deleteQuietly();
+            }
+            
+            // NOTA: Si el usuario es 'Entrenador' o 'Admin', $user->estudiante será NULL,
+            // por lo tanto no entrará al IF y no intentará borrar nada en la tabla estudiantes.
+            // Sus otras relaciones (ej. Asistencias) se borrarán si tienes configurado
+            // 'onDelete cascade' en tu base de datos.
+        });
+    }
 }

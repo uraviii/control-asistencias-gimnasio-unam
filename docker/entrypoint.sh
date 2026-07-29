@@ -41,7 +41,12 @@ fi
 
 
 php artisan config:clear
-php artisan migrate --seed --force
+php artisan migrate --force
+
+# Los seeders del proyecto no son idempotentes (usan create()/insert() sin
+# comprobar duplicados), así que fallan a partir del segundo arranque. Se
+# ejecutan sin abortar el contenedor cuando la base ya tiene datos.
+php artisan db:seed --force || echo "Siembra omitida: la base ya contiene datos."
 
 # Construye assets una vez (para producción/uso normal); en dev usa `npm run dev` aparte
 npm run build || true

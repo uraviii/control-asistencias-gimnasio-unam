@@ -17,6 +17,9 @@ class DatabaseSeeder extends Seeder
             SemestreSeeder::class,
             EscuelaSeeder::class,
             RolesSeeder::class,
+            EquiposSeeder::class,
+            EstudiantesSeeder::class,
+            EjerciciosSeeder::class,
         ]);
 
         User::updateOrCreate(

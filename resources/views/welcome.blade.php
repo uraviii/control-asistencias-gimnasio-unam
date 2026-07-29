@@ -15,10 +15,11 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="bg-blue-200 text-gray-200 font-sans antialiased">
+{{--<body class="bg-red-200 text-gray-200 font-sans antialiased">--}}
 
-{{-- <body class="text-gray-200 font-sans antialiased bg-cover bg-center bg-no-repeat" 
-      style="background-image: url('/img/fondo_gym2.gif');"> --}}
+
+ <body class="text-gray-200 font-sans antialiased bg-cover bg-center bg-no-repeat" 
+      style="background-image: url('/img/fondo8.png');"> 
 
 
 

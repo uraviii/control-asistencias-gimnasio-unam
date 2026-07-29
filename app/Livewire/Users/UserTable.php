@@ -31,12 +31,12 @@ class UserTable extends Component
 
     // --- Datos Maestros ---
     public $allRoles = [];
+    public $RolesAdd = [];
 
     public function mount()
     {
-        // Cargamos roles (Admin y Entrenador, excluyendo Estudiante si así lo deseas)
-        // Ajusta el WhereIn según tus IDs reales
-        $this->allRoles = Role::whereIn('id', [1, 2])->get();
+        $this->allRoles = Role::orderBy('nombre', 'asc')->get();
+        $this->RolesAdd = Role::whereIn('id', [1, 2])->get();
     }
 
     public function render()

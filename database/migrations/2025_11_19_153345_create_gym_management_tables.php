@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nombre'); // Ej: "Zumba"
             $table->text('descripcion')->nullable();
-            $table->foreignId('entrenador_id')->constrained('users'); // El profe
+            $table->foreignId('entrenador_id')->constrained('users')->cascadeOnDelete();
             $table->integer('cupo_maximo')->default(20);
             $table->string('lugar')->nullable(); // Ej: "Sala 1", "Piscina"
             $table->boolean('is_active')->default(true);
@@ -59,7 +59,7 @@ return new class extends Migration
             $table->id();
             $table->string('nombre'); // Ej: "Hipertrofia Semanal"
             $table->text('descripcion')->nullable();
-            $table->foreignId('creado_por')->constrained('users'); // Entrenador que la diseñó
+            $table->foreignId('creado_por')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
 
@@ -80,7 +80,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('estudiante_id')->constrained('estudiantes')->cascadeOnDelete();
             $table->foreignId('rutina_id')->constrained('rutinas')->cascadeOnDelete();
-            $table->foreignId('asignado_por')->constrained('users'); // Entrenador
+            $table->foreignId('asignado_por')->nullable()->constrained('users')->nullOnDelete();
             $table->date('fecha_inicio');
             $table->date('fecha_fin')->nullable();
             $table->boolean('activa')->default(true);

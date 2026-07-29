@@ -20,6 +20,8 @@ use App\Livewire\ModEntrenador\Actividades\GestionActividades;
 use App\Livewire\ModEntrenador\Rutinas\GestionEjercicios;
 use App\Livewire\ModEntrenador\Rutinas\GestionRutinas;
 use App\Livewire\ModEntrenador\Rutinas\AsignarRutina;
+use App\Livewire\ModEntrenador\Equipos\GestionEquipos;
+use App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador;
 
 // ===========================================
 // RUTAS PÚBLICAS
@@ -71,6 +73,7 @@ Route::middleware('auth')->group(function () {
 
         // Reportes
         Route::get('/reportes', ReportesAsistencias::class)->name('reportes.reportes-asistencias');
+        Route::get('/gestion-equipos', GestionEquipos::class)->name('entrenador.equipos');
     });
 
     // --- Rutas SOLO para Entrenador ---
@@ -84,6 +87,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/gestion-ejercicios', GestionEjercicios::class)->name('entrenador.ejercicios');
         Route::get('/gestion-rutinas', GestionRutinas::class)->name('entrenador.rutinas');
         Route::get('/asignar-rutinas', AsignarRutina::class)->name('entrenador.asignar_rutinas');
+        Route::get('/calendario', CalendarioEntrenador::class)->name('entrenador.calendario');
     });
 
     // --- Rutas SOLO para Estudiantes ---

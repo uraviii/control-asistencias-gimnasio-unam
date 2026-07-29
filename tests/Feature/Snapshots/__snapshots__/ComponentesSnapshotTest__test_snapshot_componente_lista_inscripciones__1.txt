@@ -1,4 +1,4 @@
-<div wire:snapshot="{&quot;data&quot;:{&quot;semestreSeleccionadoId&quot;:1,&quot;searchTable&quot;:&quot;&quot;,&quot;estadoFilter&quot;:&quot;&quot;,&quot;perEscuela&quot;:&quot;&quot;,&quot;perPage&quot;:10,&quot;showModal&quot;:false,&quot;searchModal&quot;:&quot;&quot;,&quot;semestres&quot;:[null,{&quot;keys&quot;:[1],&quot;class&quot;:&quot;Illuminate\\Database\\Eloquent\\Collection&quot;,&quot;modelClass&quot;:&quot;App\\Models\\Semestre&quot;,&quot;s&quot;:&quot;elcln&quot;}],&quot;escuelas&quot;:[null,{&quot;keys&quot;:[1],&quot;class&quot;:&quot;Illuminate\\Database\\Eloquent\\Collection&quot;,&quot;modelClass&quot;:&quot;App\\Models\\Escuela&quot;,&quot;s&quot;:&quot;elcln&quot;}],&quot;semestreActualNombre&quot;:&quot;2026-I&quot;,&quot;paginators&quot;:[{&quot;page&quot;:1},{&quot;s&quot;:&quot;arr&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;STATIC_ID&quot;,&quot;name&quot;:&quot;inscripciones.lista-inscripciones&quot;,&quot;path&quot;:&quot;livewire-unit-test-endpoint/STATIC_ENDPOINT&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;STATIC_CHECKSUM&quot;}" wire:effects="{&quot;url&quot;:{&quot;paginators.page&quot;:{&quot;as&quot;:&quot;page&quot;,&quot;use&quot;:&quot;push&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null}},&quot;listeners&quot;:[&quot;deleteRow&quot;]}" wire:id="STATIC_ID" class="w-full mx-auto p-6 bg-white rounded-xl shadow-xl border-t-4 border-blue-600">
+<div wire:snapshot="{&quot;data&quot;:{&quot;semestreSeleccionadoId&quot;:ID,&quot;searchTable&quot;:&quot;&quot;,&quot;estadoFilter&quot;:&quot;&quot;,&quot;perEscuela&quot;:&quot;&quot;,&quot;perPage&quot;:10,&quot;showModal&quot;:false,&quot;searchModal&quot;:&quot;&quot;,&quot;semestres&quot;:[null,{&quot;keys&quot;:[ID],&quot;class&quot;:&quot;Illuminate\\Database\\Eloquent\\Collection&quot;,&quot;modelClass&quot;:&quot;App\\Models\\Semestre&quot;,&quot;s&quot;:&quot;elcln&quot;}],&quot;escuelas&quot;:[null,{&quot;keys&quot;:[ID],&quot;class&quot;:&quot;Illuminate\\Database\\Eloquent\\Collection&quot;,&quot;modelClass&quot;:&quot;App\\Models\\Escuela&quot;,&quot;s&quot;:&quot;elcln&quot;}],&quot;semestreActualNombre&quot;:&quot;2026-I&quot;,&quot;paginators&quot;:[{&quot;page&quot;:1},{&quot;s&quot;:&quot;arr&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;STATIC_ID&quot;,&quot;name&quot;:&quot;inscripciones.lista-inscripciones&quot;,&quot;path&quot;:&quot;livewire-unit-test-endpoint/STATIC_ENDPOINT&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;},&quot;checksum&quot;:&quot;STATIC_CHECKSUM&quot;}" wire:effects="{&quot;url&quot;:{&quot;paginators.page&quot;:{&quot;as&quot;:&quot;page&quot;,&quot;use&quot;:&quot;push&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null}},&quot;listeners&quot;:[&quot;deleteRow&quot;]}" wire:id="STATIC_ID" class="w-full mx-auto p-6 bg-white rounded-xl shadow-xl border-t-4 border-blue-600">
 
     
     <div class="flex justify-between items-center mb-6">
@@ -27,9 +27,8 @@
             
             <select wire:model.live="semestreSeleccionadoId" class="px-4 py-2 border rounded-lg bg-blue-50 border-blue-200 text-blue-800 font-medium focus:ring-blue-500">
                 <option value="">-- Seleccionar Semestre --</option>
-                <!--[if BLOCK]><![endif]-->                    <option value="1">2026-I</option>
-                <!--[if ENDBLOCK]><![endif]-->
-            </select>
+                                    <option value="ID">2026-I</option>
+                            </select>
 
             <select wire:model.live="estadoFilter" class="px-3 py-2 border rounded-lg">
                 <option value="">Todos Estados</option>
@@ -39,9 +38,8 @@
 
             <select wire:model.live="perEscuela" class="px-3 py-2 border rounded-lg max-w-[150px]">
                 <option value="">Todas Escuelas</option>
-                <!--[if BLOCK]><![endif]-->                    <option value="1">Ingeniería de Sistemas</option>
-                <!--[if ENDBLOCK]><![endif]-->
-            </select>
+                                    <option value="ID">Ingeniería de Sistemas</option>
+                            </select>
 
             <button wire:click="resetFilters" class="p-2 text-gray-500 hover:bg-gray-100 rounded-lg" title="Limpiar filtros"><i class="fas fa-sync-alt"></i></button>
         </div>
@@ -60,15 +58,13 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
-                <!--[if BLOCK]><![endif]-->                    <tr><td colspan="5" class="text-center py-8 text-gray-500">No hay inscritos en este semestre con estos filtros.</td></tr>
-                <!--[if ENDBLOCK]><![endif]-->
-            </tbody>
+                                    <tr><td colspan="5" class="text-center py-8 text-gray-500">No hay inscritos en este semestre con estos filtros.</td></tr>
+                            </tbody>
         </table>
     </div>
     
     <div class="mt-4"><div>
-    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->
-</div>
+    </div>
 </div>
 
     
@@ -127,12 +123,11 @@
 
             
             <div class="mt-4">
-                <!--[if BLOCK]><![endif]-->                    <div class="text-center py-6 text-gray-400 text-sm">
+                                    <div class="text-center py-6 text-gray-400 text-sm">
                         <i class="fas fa-keyboard mb-2 text-2xl"></i>
                         <p>Escribe para empezar a buscar...</p>
                     </div>
-                <!--[if ENDBLOCK]><![endif]-->
-            </div>
+                            </div>
 
         </div>
 

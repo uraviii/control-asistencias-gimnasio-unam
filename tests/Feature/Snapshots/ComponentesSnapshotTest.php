@@ -35,6 +35,15 @@ class ComponentesSnapshotTest extends TestCase
         $html = preg_replace('/window\.Livewire\.find\(\'[^\']+\'\)/', "window.Livewire.find('STATIC_ID')", $html);
         $html = preg_replace('/&quot;id&quot;:&quot;[a-zA-Z0-9]+&quot;/', '&quot;id&quot;:&quot;STATIC_ID&quot;', $html);
         $html = preg_replace('/&quot;checksum&quot;:&quot;[a-zA-Z0-9]+&quot;/', '&quot;checksum&quot;:&quot;STATIC_CHECKSUM&quot;', $html);
+        // Normaliza los IDs autoincrementales de la base de datos: MySQL no
+        // reinicia el AUTO_INCREMENT al revertir las transacciones de
+        // RefreshDatabase, así que su valor depende de cuántas pruebas se
+        // ejecutaron antes y haría inestable el snapshot.
+        $html = preg_replace('/&quot;semestreSeleccionadoId&quot;:\d+/', '&quot;semestreSeleccionadoId&quot;:ID', $html);
+        $html = preg_replace('/&quot;keys&quot;:\[\d+(,\d+)*\]/', '&quot;keys&quot;:[ID]', $html);
+        $html = preg_replace('/<option value="\d+">/', '<option value="ID">', $html);
+
+        return $html;
         return $html;
     }
 
