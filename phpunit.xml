@@ -22,8 +22,23 @@
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_STORE" value="array"/>
-        <env name="DB_CONNECTION" value="sqlite"/>
-        <env name="DB_DATABASE" value=":memory:"/>
+
+        <!--
+          Las pruebas corren contra MySQL real (no SQLite) porque el dashboard
+          usa SQL propio de MySQL: TIMESTAMPDIFF() y funciones de ventana
+          LEAD() OVER (...), que SQLite no soporta.
+
+          force="true" es OBLIGATORIO: docker-compose ya define estas variables
+          en el contenedor, y sin force PHPUnit las respetaría, haciendo que la
+          suite borre la base de datos de DESARROLLO.
+        -->
+        <env name="DB_CONNECTION" value="mysql" force="true"/>
+        <env name="DB_HOST" value="mysql" force="true"/>
+        <env name="DB_PORT" value="3306" force="true"/>
+        <env name="DB_DATABASE" value="control_asistencias_gym_testing" force="true"/>
+        <env name="DB_USERNAME" value="gym_user" force="true"/>
+        <env name="DB_PASSWORD" value="gym_pass" force="true"/>
+
         <env name="MAIL_MAILER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
