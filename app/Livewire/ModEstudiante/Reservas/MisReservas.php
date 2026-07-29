@@ -49,7 +49,19 @@ class MisReservas extends Component
 
     public function cancelar($reservaId)
     {
-        Reserva::find($reservaId)?->delete();
+        // Solo se puede cancelar una reserva propia: el ID llega desde el
+        // cliente y no es confiable por sí solo.
+        $reserva = Reserva::where('id', $reservaId)
+            ->where('estudiante_id', Auth::user()->estudiante->id)
+            ->first();
+
+        if (! $reserva) {
+            $this->dispatch('swal', title: 'Reserva no encontrada', icon: 'error');
+
+            return;
+        }
+
+        $reserva->delete();
         $this->dispatch('swal', title: 'Reserva cancelada', icon: 'success');
     }
 

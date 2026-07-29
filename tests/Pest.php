@@ -27,19 +27,22 @@ const FECHA_BASE_PRUEBAS = '2026-01-05 08:00:00';
 |--------------------------------------------------------------------------
 | Test Case
 |--------------------------------------------------------------------------
+|
+| El congelamiento del reloj va encadenado a pest(), NO como un beforeEach()
+| suelto: un beforeEach() propio dentro de un archivo de pruebas reemplaza al
+| global, y los archivos que lo definen se quedarían con el reloj real.
+|
 */
 
 pest()->extend(Tests\TestCase::class)
     ->use(RefreshDatabase::class)
+    ->beforeEach(function () {
+        Carbon::setTestNow(FECHA_BASE_PRUEBAS);
+    })
+    ->afterEach(function () {
+        Carbon::setTestNow();
+    })
     ->in('Feature');
-
-beforeEach(function () {
-    Carbon::setTestNow(FECHA_BASE_PRUEBAS);
-})->in('Feature');
-
-afterEach(function () {
-    Carbon::setTestNow();
-})->in('Feature');
 
 /*
 |--------------------------------------------------------------------------
