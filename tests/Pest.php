@@ -35,13 +35,7 @@ const FECHA_BASE_PRUEBAS = '2026-01-05 08:00:00';
 */
 
 pest()->extend(Tests\TestCase::class)
-    ->use(RefreshDatabase::class)
-    ->beforeEach(function () {
-        Carbon::setTestNow(FECHA_BASE_PRUEBAS);
-    })
-    ->afterEach(function () {
-        Carbon::setTestNow();
-    })
+    ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
     ->in('Feature');
 
 /*
