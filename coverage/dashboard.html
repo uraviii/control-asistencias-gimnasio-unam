@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/html/app</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="_css/bootstrap.min.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="_css/nv.d3.min.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="_css/style.css?v=11.0.12" rel="stylesheet" type="text/css">
+  <link href="_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="index.html">/var/www/html/app</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Livewire/ModEntrenador/Calendario/CalendarioEntrenador.php.html#11">App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#10">App\Livewire\ModEntrenador\Equipos\GestionEquipos</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/AsignacionRutina.php.html#8">App\Models\AsignacionRutina</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Asistencia.php.html#8">App\Models\Asistencia</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Ejercicio.php.html#8">App\Models\Ejercicio</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Reserva.php.html#8">App\Models\Reserva</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Role.php.html#8">App\Models\Role</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/RutinaEjercicio.php.html#8">App\Models\RutinaEjercicio</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Semestre.php.html#8">App\Models\Semestre</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="View/Components/GuestLayout.php.html#8">App\View\Components\GuestLayout</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#11">App\Livewire\ModEntrenador\Actividades\GestionActividades</a></td><td class="text-right">9%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#12">App\Livewire\ModEntrenador\Rutinas\GestionRutinas</a></td><td class="text-right">11%</td></tr>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#11">App\Livewire\Estudiantes\EstudiantesLista</a></td><td class="text-right">20%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#15">App\Livewire\ModEntrenador\Rutinas\AsignarRutina</a></td><td class="text-right">23%</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#13">App\Livewire\Users\UserTable</a></td><td class="text-right">24%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#9">App\Livewire\ModEntrenador\Rutinas\GestionEjercicios</a></td><td class="text-right">25%</td></tr>
+       <tr><td><a href="Models/Rutina.php.html#8">App\Models\Rutina</a></td><td class="text-right">25%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Rutinas/MisRutinas.php.html#13">App\Livewire\ModEstudiante\Rutinas\MisRutinas</a></td><td class="text-right">33%</td></tr>
+       <tr><td><a href="Models/Actividad.php.html#8">App\Models\Actividad</a></td><td class="text-right">33%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Calendario/MiCalendario.php.html#12">App\Livewire\ModEstudiante\Calendario\MiCalendario</a></td><td class="text-right">45%</td></tr>
+       <tr><td><a href="Livewire/Forms/LoginForm.php.html#14">App\Livewire\Forms\LoginForm</a></td><td class="text-right">48%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Reservas/MisReservas.php.html#14">App\Livewire\ModEstudiante\Reservas\MisReservas</a></td><td class="text-right">48%</td></tr>
+       <tr><td><a href="Models/HorarioActividad.php.html#8">App\Models\HorarioActividad</a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="Livewire/Reportes/ReportesAsistencias.php.html#15">App\Livewire\Reportes\ReportesAsistencias</a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="Http/Controllers/Auth/VerifyEmailController.php.html#10">App\Http\Controllers\Auth\VerifyEmailController</a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Dashboard/Dashboard.php.html#8">App\Livewire\ModEstudiante\Dashboard\Dashboard</a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="Http/Middleware/EnsureUserHasRole.php.html#10">App\Http\Middleware\EnsureUserHasRole</a></td><td class="text-right">85%</td></tr>
+       <tr><td><a href="Models/Estudiante.php.html#8">App\Models\Estudiante</a></td><td class="text-right">88%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#11">App\Livewire\ModEntrenador\Actividades\GestionActividades</a></td><td class="text-right">258</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#12">App\Livewire\ModEntrenador\Rutinas\GestionRutinas</a></td><td class="text-right">218</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Calendario/CalendarioEntrenador.php.html#11">App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador</a></td><td class="text-right">156</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#10">App\Livewire\ModEntrenador\Equipos\GestionEquipos</a></td><td class="text-right">110</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#15">App\Livewire\ModEntrenador\Rutinas\AsignarRutina</a></td><td class="text-right">76</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Calendario/MiCalendario.php.html#12">App\Livewire\ModEstudiante\Calendario\MiCalendario</a></td><td class="text-right">71</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#13">App\Livewire\Users\UserTable</a></td><td class="text-right">62</td></tr>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#11">App\Livewire\Estudiantes\EstudiantesLista</a></td><td class="text-right">40</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#9">App\Livewire\ModEntrenador\Rutinas\GestionEjercicios</a></td><td class="text-right">35</td></tr>
+       <tr><td><a href="Models/Asistencia.php.html#8">App\Models\Asistencia</a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Reservas/MisReservas.php.html#14">App\Livewire\ModEstudiante\Reservas\MisReservas</a></td><td class="text-right">27</td></tr>
+       <tr><td><a href="Livewire/Reportes/ReportesAsistencias.php.html#15">App\Livewire\Reportes\ReportesAsistencias</a></td><td class="text-right">15</td></tr>
+       <tr><td><a href="Models/Estudiante.php.html#8">App\Models\Estudiante</a></td><td class="text-right">14</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Rutinas/MisRutinas.php.html#13">App\Livewire\ModEstudiante\Rutinas\MisRutinas</a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Livewire/Forms/LoginForm.php.html#14">App\Livewire\Forms\LoginForm</a></td><td class="text-right">11</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Dashboard/Dashboard.php.html#8">App\Livewire\ModEstudiante\Dashboard\Dashboard</a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Http/Middleware/EnsureUserHasRole.php.html#10">App\Http\Middleware\EnsureUserHasRole</a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Http/Controllers/Auth/VerifyEmailController.php.html#10">App\Http\Controllers\Auth\VerifyEmailController</a></td><td class="text-right">3</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#57"><abbr title="App\Livewire\Estudiantes\EstudiantesLista::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#64"><abbr title="App\Livewire\Estudiantes\EstudiantesLista::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#81"><abbr title="App\Livewire\Estudiantes\EstudiantesLista::save">save</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#107"><abbr title="App\Livewire\Estudiantes\EstudiantesLista::deleteRow">deleteRow</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#113"><abbr title="App\Livewire\Estudiantes\EstudiantesLista::resetInputFields">resetInputFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#34"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::rules">rules</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#48"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#55"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#68"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#86"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#92"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::openModal">openModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#97"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::closeModal">closeModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#103"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::resetInputFields">resetInputFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#113"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::openScheduleModal">openScheduleModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#121"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::closeScheduleModal">closeScheduleModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#127"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::loadHorarios">loadHorarios</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#137"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::saveHorario">saveHorario</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#159"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::deleteHorario">deleteHorario</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#165"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::openParticipantsModal">openParticipantsModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#173"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::closeParticipantsModal">closeParticipantsModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Calendario/CalendarioEntrenador.php.html#15"><abbr title="App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador::mount">mount</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Calendario/CalendarioEntrenador.php.html#16"><abbr title="App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador::mesAnterior">mesAnterior</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Calendario/CalendarioEntrenador.php.html#17"><abbr title="App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador::mesSiguiente">mesSiguiente</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Calendario/CalendarioEntrenador.php.html#18"><abbr title="App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador::irAHoy">irAHoy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Calendario/CalendarioEntrenador.php.html#20"><abbr title="App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador::render">render</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#29"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::render">render</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#56"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::reportarFallo">reportarFallo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#63"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::marcarMantenimiento">marcarMantenimiento</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#76"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#84"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#98"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#116"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#122"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::closeModal">closeModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#123"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::resetInputFields">resetInputFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#92"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::selectEstudiante">selectEstudiante</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#98"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::asignar">asignar</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#136"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::desasignar">desasignar</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#145"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::openModal">openModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#146"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::closeModal">closeModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#37"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionEjercicios::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#44"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionEjercicios::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#56"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionEjercicios::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#71"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionEjercicios::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#77"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionEjercicios::closeModal">closeModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#83"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionEjercicios::resetInputFields">resetInputFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#68"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#75"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::openModal">openModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#77"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::closeModal">closeModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#79"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::resetInputFields">resetInputFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#83"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#94"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::store">store</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#108"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::delete">delete</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#116"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::openDetailsModal">openDetailsModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#126"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::closeDetailsModal">closeDetailsModal</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#132"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::loadDetalles">loadDetalles</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#142"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::addEjercicio">addEjercicio</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#177"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::removeEjercicio">removeEjercicio</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Calendario/MiCalendario.php.html#17"><abbr title="App\Livewire\ModEstudiante\Calendario\MiCalendario::mesAnterior">mesAnterior</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Calendario/MiCalendario.php.html#18"><abbr title="App\Livewire\ModEstudiante\Calendario\MiCalendario::mesSiguiente">mesSiguiente</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Calendario/MiCalendario.php.html#19"><abbr title="App\Livewire\ModEstudiante\Calendario\MiCalendario::irAHoy">irAHoy</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Reportes/ReportesAsistencias.php.html#29"><abbr title="App\Livewire\Reportes\ReportesAsistencias::resetFilters">resetFilters</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#71"><abbr title="App\Livewire\Users\UserTable::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#78"><abbr title="App\Livewire\Users\UserTable::edit">edit</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#99"><abbr title="App\Livewire\Users\UserTable::save">save</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#138"><abbr title="App\Livewire\Users\UserTable::deleteRow">deleteRow</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#147"><abbr title="App\Livewire\Users\UserTable::resetInputFields">resetInputFields</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Actividad.php.html#15"><abbr title="App\Models\Actividad::entrenador">entrenador</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Actividad.php.html#16"><abbr title="App\Models\Actividad::horarios">horarios</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/AsignacionRutina.php.html#29"><abbr title="App\Models\AsignacionRutina::estudiante">estudiante</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/AsignacionRutina.php.html#34"><abbr title="App\Models\AsignacionRutina::rutina">rutina</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/AsignacionRutina.php.html#39"><abbr title="App\Models\AsignacionRutina::entrenador">entrenador</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Asistencia.php.html#20"><abbr title="App\Models\Asistencia::estudiante">estudiante</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Asistencia.php.html#25"><abbr title="App\Models\Asistencia::getInitialsAttribute">getInitialsAttribute</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Ejercicio.php.html#19"><abbr title="App\Models\Ejercicio::rutinas">rutinas</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Estudiante.php.html#28"><abbr title="App\Models\Estudiante::asistencias">asistencias</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Estudiante.php.html#33"><abbr title="App\Models\Estudiante::movimientos">movimientos</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Estudiante.php.html#44"><abbr title="App\Models\Estudiante::semestres">semestres</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/HorarioActividad.php.html#35"><abbr title="App\Models\HorarioActividad::reservas">reservas</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Reserva.php.html#26"><abbr title="App\Models\Reserva::estudiante">estudiante</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Reserva.php.html#34"><abbr title="App\Models\Reserva::horario">horario</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Role.php.html#17"><abbr title="App\Models\Role::users">users</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Rutina.php.html#15"><abbr title="App\Models\Rutina::entrenador">entrenador</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Rutina.php.html#27"><abbr title="App\Models\Rutina::ejercicios">ejercicios</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/RutinaEjercicio.php.html#23"><abbr title="App\Models\RutinaEjercicio::ejercicio">ejercicio</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Semestre.php.html#16"><abbr title="App\Models\Semestre::estudiantes">estudiantes</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Semestre.php.html#19"><abbr title="App\Models\Semestre::inscripciones">inscripciones</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="View/Components/GuestLayout.php.html#13"><abbr title="App\View\Components\GuestLayout::render">render</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Reservas/MisReservas.php.html#71"><abbr title="App\Livewire\ModEstudiante\Reservas\MisReservas::render">render</abbr></a></td><td class="text-right">19%</td></tr>
+       <tr><td><a href="Livewire/Forms/LoginForm.php.html#67"><abbr title="App\Livewire\Forms\LoginForm::ensureIsNotRateLimited">ensureIsNotRateLimited</abbr></a></td><td class="text-right">20%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Rutinas/MisRutinas.php.html#17"><abbr title="App\Livewire\ModEstudiante\Rutinas\MisRutinas::render">render</abbr></a></td><td class="text-right">33%</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#45"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::render">render</abbr></a></td><td class="text-right">35%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Calendario/MiCalendario.php.html#21"><abbr title="App\Livewire\ModEstudiante\Calendario\MiCalendario::render">render</abbr></a></td><td class="text-right">46%</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Dashboard/Dashboard.php.html#10"><abbr title="App\Livewire\ModEstudiante\Dashboard\Dashboard::mount">mount</abbr></a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="Livewire/Reportes/ReportesAsistencias.php.html#90"><abbr title="App\Livewire\Reportes\ReportesAsistencias::getFilteredMovimientos">getFilteredMovimientos</abbr></a></td><td class="text-right">62%</td></tr>
+       <tr><td><a href="Livewire/Forms/LoginForm.php.html#30"><abbr title="App\Livewire\Forms\LoginForm::authenticate">authenticate</abbr></a></td><td class="text-right">64%</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#42"><abbr title="App\Livewire\Users\UserTable::render">render</abbr></a></td><td class="text-right">68%</td></tr>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#36"><abbr title="App\Livewire\Estudiantes\EstudiantesLista::render">render</abbr></a></td><td class="text-right">71%</td></tr>
+       <tr><td><a href="Http/Controllers/Auth/VerifyEmailController.php.html#15"><abbr title="App\Http\Controllers\Auth\VerifyEmailController::__invoke">__invoke</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Http/Middleware/EnsureUserHasRole.php.html#17"><abbr title="App\Http\Middleware\EnsureUserHasRole::handle">handle</abbr></a></td><td class="text-right">85%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Livewire/ModEntrenador/Calendario/CalendarioEntrenador.php.html#20"><abbr title="App\Livewire\ModEntrenador\Calendario\CalendarioEntrenador::render">render</abbr></a></td><td class="text-right">72</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Calendario/MiCalendario.php.html#21"><abbr title="App\Livewire\ModEstudiante\Calendario\MiCalendario::render">render</abbr></a></td><td class="text-right">44</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Reservas/MisReservas.php.html#71"><abbr title="App\Livewire\ModEstudiante\Reservas\MisReservas::render">render</abbr></a></td><td class="text-right">24</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#99"><abbr title="App\Livewire\Users\UserTable::save">save</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Models/Asistencia.php.html#25"><abbr title="App\Models\Asistencia::getInitialsAttribute">getInitialsAttribute</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Rutinas/MisRutinas.php.html#17"><abbr title="App\Livewire\ModEstudiante\Rutinas\MisRutinas::render">render</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#98"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::asignar">asignar</abbr></a></td><td class="text-right">12</td></tr>
+       <tr><td><a href="Livewire/Estudiantes/EstudiantesLista.php.html#81"><abbr title="App\Livewire\Estudiantes\EstudiantesLista::save">save</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#68"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::store">store</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Actividades/GestionActividades.php.html#127"><abbr title="App\Livewire\ModEntrenador\Actividades\GestionActividades::loadHorarios">loadHorarios</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Equipos/GestionEquipos.php.html#98"><abbr title="App\Livewire\ModEntrenador\Equipos\GestionEquipos::store">store</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#136"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::desasignar">desasignar</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionEjercicios.php.html#56"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionEjercicios::store">store</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#94"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::store">store</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#132"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::loadDetalles">loadDetalles</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/GestionRutinas.php.html#142"><abbr title="App\Livewire\ModEntrenador\Rutinas\GestionRutinas::addEjercicio">addEjercicio</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/Users/UserTable.php.html#138"><abbr title="App\Livewire\Users\UserTable::deleteRow">deleteRow</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Livewire/ModEntrenador/Rutinas/AsignarRutina.php.html#45"><abbr title="App\Livewire\ModEntrenador\Rutinas\AsignarRutina::render">render</abbr></a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="Livewire/ModEstudiante/Dashboard/Dashboard.php.html#10"><abbr title="App\Livewire\ModEstudiante\Dashboard\Dashboard::mount">mount</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Http/Middleware/EnsureUserHasRole.php.html#17"><abbr title="App\Http\Middleware\EnsureUserHasRole::handle">handle</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Livewire/Forms/LoginForm.php.html#67"><abbr title="App\Livewire\Forms\LoginForm::ensureIsNotRateLimited">ensureIsNotRateLimited</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Livewire/Reportes/ReportesAsistencias.php.html#90"><abbr title="App\Livewire\Reportes\ReportesAsistencias::getFilteredMovimientos">getFilteredMovimientos</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Livewire/Forms/LoginForm.php.html#30"><abbr title="App\Livewire\Forms\LoginForm::authenticate">authenticate</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Http/Controllers/Auth/VerifyEmailController.php.html#15"><abbr title="App\Http\Controllers\Auth\VerifyEmailController::__invoke">__invoke</abbr></a></td><td class="text-right">3</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 11.0.12</a> using <a href="https://www.php.net/" target="_top">PHP 8.2.32</a> and <a href="https://phpunit.de/">PHPUnit 11.5.15</a> at Wed Jul 29 22:45:36 -05 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="_js/jquery.min.js?v=11.0.12" type="text/javascript"></script>
+  <script src="_js/d3.min.js?v=11.0.12" type="text/javascript"></script>
+  <script src="_js/nv.d3.min.js?v=11.0.12" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([10,1,1,5,2,3,1,0,1,4,1,18], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([87,0,1,1,2,1,1,3,1,2,1,64], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[100,4,"<a href=\"Http\/Controllers\/Api\/AsistenciaApiController.php.html#14\">App\\Http\\Controllers\\Api\\AsistenciaApiController<\/a>"],[80,3,"<a href=\"Http\/Controllers\/Auth\/VerifyEmailController.php.html#10\">App\\Http\\Controllers\\Auth\\VerifyEmailController<\/a>"],[100,0,"<a href=\"Http\/Controllers\/Controller.php.html#5\">App\\Http\\Controllers\\Controller<\/a>"],[100,3,"<a href=\"Http\/Controllers\/DashboardController.php.html#15\">App\\Http\\Controllers\\DashboardController<\/a>"],[100,3,"<a href=\"Http\/Middleware\/CheckUserIsActive.php.html#11\">App\\Http\\Middleware\\CheckUserIsActive<\/a>"],[85.71428571428571,4,"<a href=\"Http\/Middleware\/EnsureUserHasRole.php.html#10\">App\\Http\\Middleware\\EnsureUserHasRole<\/a>"],[100,1,"<a href=\"Livewire\/Actions\/Logout.php.html#8\">App\\Livewire\\Actions\\Logout<\/a>"],[100,2,"<a href=\"Livewire\/Asistencias\/AsistenciasLista.php.html#13\">App\\Livewire\\Asistencias\\AsistenciasLista<\/a>"],[100,14,"<a href=\"Livewire\/Asistencias\/AsistenciasRegistro.php.html#14\">App\\Livewire\\Asistencias\\AsistenciasRegistro<\/a>"],[100,7,"<a href=\"Livewire\/Auth\/ActivarCuenta.php.html#13\">App\\Livewire\\Auth\\ActivarCuenta<\/a>"],[20.37037037037037,8,"<a href=\"Livewire\/Estudiantes\/EstudiantesLista.php.html#11\">App\\Livewire\\Estudiantes\\EstudiantesLista<\/a>"],[48,6,"<a href=\"Livewire\/Forms\/LoginForm.php.html#14\">App\\Livewire\\Forms\\LoginForm<\/a>"],[100,15,"<a href=\"Livewire\/Inscripciones\/ListaInscripciones.php.html#14\">App\\Livewire\\Inscripciones\\ListaInscripciones<\/a>"],[9.45945945945946,18,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#11\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades<\/a>"],[0,12,"<a href=\"Livewire\/ModEntrenador\/Calendario\/CalendarioEntrenador.php.html#11\">App\\Livewire\\ModEntrenador\\Calendario\\CalendarioEntrenador<\/a>"],[0,10,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#10\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos<\/a>"],[23.61111111111111,12,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/AsignarRutina.php.html#15\">App\\Livewire\\ModEntrenador\\Rutinas\\AsignarRutina<\/a>"],[25,8,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionEjercicios.php.html#9\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionEjercicios<\/a>"],[11.267605633802818,17,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#12\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas<\/a>"],[45,18,"<a href=\"Livewire\/ModEstudiante\/Calendario\/MiCalendario.php.html#12\">App\\Livewire\\ModEstudiante\\Calendario\\MiCalendario<\/a>"],[83.33333333333334,4,"<a href=\"Livewire\/ModEstudiante\/Dashboard\/Dashboard.php.html#8\">App\\Livewire\\ModEstudiante\\Dashboard\\Dashboard<\/a>"],[96.29629629629629,2,"<a href=\"Livewire\/ModEstudiante\/Historial\/MiHistorial.php.html#12\">App\\Livewire\\ModEstudiante\\Historial\\MiHistorial<\/a>"],[48.78048780487805,11,"<a href=\"Livewire\/ModEstudiante\/Reservas\/MisReservas.php.html#14\">App\\Livewire\\ModEstudiante\\Reservas\\MisReservas<\/a>"],[33.33333333333333,5,"<a href=\"Livewire\/ModEstudiante\/Rutinas\/MisRutinas.php.html#13\">App\\Livewire\\ModEstudiante\\Rutinas\\MisRutinas<\/a>"],[75.24752475247524,13,"<a href=\"Livewire\/Reportes\/ReportesAsistencias.php.html#15\">App\\Livewire\\Reportes\\ReportesAsistencias<\/a>"],[24.637681159420293,11,"<a href=\"Livewire\/Users\/UserTable.php.html#13\">App\\Livewire\\Users\\UserTable<\/a>"],[33.33333333333333,3,"<a href=\"Models\/Actividad.php.html#8\">App\\Models\\Actividad<\/a>"],[0,3,"<a href=\"Models\/AsignacionRutina.php.html#8\">App\\Models\\AsignacionRutina<\/a>"],[0,5,"<a href=\"Models\/Asistencia.php.html#8\">App\\Models\\Asistencia<\/a>"],[0,1,"<a href=\"Models\/Ejercicio.php.html#8\">App\\Models\\Ejercicio<\/a>"],[100,0,"<a href=\"Models\/Equipo.php.html#8\">App\\Models\\Equipo<\/a>"],[100,0,"<a href=\"Models\/Escuela.php.html#8\">App\\Models\\Escuela<\/a>"],[88,14,"<a href=\"Models\/Estudiante.php.html#8\">App\\Models\\Estudiante<\/a>"],[50,2,"<a href=\"Models\/HorarioActividad.php.html#8\">App\\Models\\HorarioActividad<\/a>"],[100,2,"<a href=\"Models\/Inscripcion.php.html#8\">App\\Models\\Inscripcion<\/a>"],[100,2,"<a href=\"Models\/MovimientoAsistencia.php.html#8\">App\\Models\\MovimientoAsistencia<\/a>"],[0,2,"<a href=\"Models\/Reserva.php.html#8\">App\\Models\\Reserva<\/a>"],[0,1,"<a href=\"Models\/Role.php.html#8\">App\\Models\\Role<\/a>"],[25,3,"<a href=\"Models\/Rutina.php.html#8\">App\\Models\\Rutina<\/a>"],[0,1,"<a href=\"Models\/RutinaEjercicio.php.html#8\">App\\Models\\RutinaEjercicio<\/a>"],[0,2,"<a href=\"Models\/Semestre.php.html#8\">App\\Models\\Semestre<\/a>"],[100,0,"<a href=\"Models\/SemestreElegido.php.html#8\">App\\Models\\SemestreElegido<\/a>"],[100,18,"<a href=\"Models\/User.php.html#10\">App\\Models\\User<\/a>"],[100,2,"<a href=\"Providers\/AppServiceProvider.php.html#7\">App\\Providers\\AppServiceProvider<\/a>"],[100,2,"<a href=\"Providers\/VoltServiceProvider.php.html#8\">App\\Providers\\VoltServiceProvider<\/a>"],[100,1,"<a href=\"View\/Components\/AppLayout.php.html#8\">App\\View\\Components\\AppLayout<\/a>"],[0,1,"<a href=\"View\/Components\/GuestLayout.php.html#8\">App\\View\\Components\\GuestLayout<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[100,4,"<a href=\"Http\/Controllers\/Api\/AsistenciaApiController.php.html#22\">App\\Http\\Controllers\\Api\\AsistenciaApiController::store<\/a>"],[80,3,"<a href=\"Http\/Controllers\/Auth\/VerifyEmailController.php.html#15\">App\\Http\\Controllers\\Auth\\VerifyEmailController::__invoke<\/a>"],[100,3,"<a href=\"Http\/Controllers\/DashboardController.php.html#17\">App\\Http\\Controllers\\DashboardController::index<\/a>"],[100,3,"<a href=\"Http\/Middleware\/CheckUserIsActive.php.html#18\">App\\Http\\Middleware\\CheckUserIsActive::handle<\/a>"],[85.71428571428571,4,"<a href=\"Http\/Middleware\/EnsureUserHasRole.php.html#17\">App\\Http\\Middleware\\EnsureUserHasRole::handle<\/a>"],[100,1,"<a href=\"Livewire\/Actions\/Logout.php.html#17\">App\\Livewire\\Actions\\Logout::__invoke<\/a>"],[100,1,"<a href=\"Livewire\/Asistencias\/AsistenciasLista.php.html#28\">App\\Livewire\\Asistencias\\AsistenciasLista::render<\/a>"],[100,1,"<a href=\"Livewire\/Asistencias\/AsistenciasLista.php.html#82\">App\\Livewire\\Asistencias\\AsistenciasLista::resetFilters<\/a>"],[100,2,"<a href=\"Livewire\/Asistencias\/AsistenciasRegistro.php.html#30\">App\\Livewire\\Asistencias\\AsistenciasRegistro::mount<\/a>"],[100,1,"<a href=\"Livewire\/Asistencias\/AsistenciasRegistro.php.html#40\">App\\Livewire\\Asistencias\\AsistenciasRegistro::solicitarDesbloqueo<\/a>"],[100,4,"<a href=\"Livewire\/Asistencias\/AsistenciasRegistro.php.html#47\">App\\Livewire\\Asistencias\\AsistenciasRegistro::verificarCredenciales<\/a>"],[100,1,"<a href=\"Livewire\/Asistencias\/AsistenciasRegistro.php.html#84\">App\\Livewire\\Asistencias\\AsistenciasRegistro::bloquearRegistro<\/a>"],[100,4,"<a href=\"Livewire\/Asistencias\/AsistenciasRegistro.php.html#94\">App\\Livewire\\Asistencias\\AsistenciasRegistro::submit<\/a>"],[100,1,"<a href=\"Livewire\/Asistencias\/AsistenciasRegistro.php.html#137\">App\\Livewire\\Asistencias\\AsistenciasRegistro::resetForm<\/a>"],[100,1,"<a href=\"Livewire\/Asistencias\/AsistenciasRegistro.php.html#145\">App\\Livewire\\Asistencias\\AsistenciasRegistro::render<\/a>"],[100,3,"<a href=\"Livewire\/Auth\/ActivarCuenta.php.html#36\">App\\Livewire\\Auth\\ActivarCuenta::verifyStudent<\/a>"],[100,2,"<a href=\"Livewire\/Auth\/ActivarCuenta.php.html#72\">App\\Livewire\\Auth\\ActivarCuenta::createAccount<\/a>"],[100,1,"<a href=\"Livewire\/Auth\/ActivarCuenta.php.html#103\">App\\Livewire\\Auth\\ActivarCuenta::goBack<\/a>"],[100,1,"<a href=\"Livewire\/Auth\/ActivarCuenta.php.html#105\">App\\Livewire\\Auth\\ActivarCuenta::render<\/a>"],[100,1,"<a href=\"Livewire\/Estudiantes\/EstudiantesLista.php.html#31\">App\\Livewire\\Estudiantes\\EstudiantesLista::mount<\/a>"],[71.42857142857143,1,"<a href=\"Livewire\/Estudiantes\/EstudiantesLista.php.html#36\">App\\Livewire\\Estudiantes\\EstudiantesLista::render<\/a>"],[0,1,"<a href=\"Livewire\/Estudiantes\/EstudiantesLista.php.html#57\">App\\Livewire\\Estudiantes\\EstudiantesLista::create<\/a>"],[0,1,"<a href=\"Livewire\/Estudiantes\/EstudiantesLista.php.html#64\">App\\Livewire\\Estudiantes\\EstudiantesLista::edit<\/a>"],[0,2,"<a href=\"Livewire\/Estudiantes\/EstudiantesLista.php.html#81\">App\\Livewire\\Estudiantes\\EstudiantesLista::save<\/a>"],[0,1,"<a href=\"Livewire\/Estudiantes\/EstudiantesLista.php.html#107\">App\\Livewire\\Estudiantes\\EstudiantesLista::deleteRow<\/a>"],[0,1,"<a href=\"Livewire\/Estudiantes\/EstudiantesLista.php.html#113\">App\\Livewire\\Estudiantes\\EstudiantesLista::resetInputFields<\/a>"],[64.28571428571429,3,"<a href=\"Livewire\/Forms\/LoginForm.php.html#30\">App\\Livewire\\Forms\\LoginForm::authenticate<\/a>"],[20,2,"<a href=\"Livewire\/Forms\/LoginForm.php.html#67\">App\\Livewire\\Forms\\LoginForm::ensureIsNotRateLimited<\/a>"],[100,1,"<a href=\"Livewire\/Forms\/LoginForm.php.html#88\">App\\Livewire\\Forms\\LoginForm::throttleKey<\/a>"],[100,1,"<a href=\"Livewire\/Inscripciones\/ListaInscripciones.php.html#36\">App\\Livewire\\Inscripciones\\ListaInscripciones::mount<\/a>"],[100,2,"<a href=\"Livewire\/Inscripciones\/ListaInscripciones.php.html#49\">App\\Livewire\\Inscripciones\\ListaInscripciones::render<\/a>"],[100,1,"<a href=\"Livewire\/Inscripciones\/ListaInscripciones.php.html#101\">App\\Livewire\\Inscripciones\\ListaInscripciones::openModal<\/a>"],[100,6,"<a href=\"Livewire\/Inscripciones\/ListaInscripciones.php.html#107\">App\\Livewire\\Inscripciones\\ListaInscripciones::inscribirEstudiante<\/a>"],[100,3,"<a href=\"Livewire\/Inscripciones\/ListaInscripciones.php.html#151\">App\\Livewire\\Inscripciones\\ListaInscripciones::cambiarEstadoInscripcion<\/a>"],[100,1,"<a href=\"Livewire\/Inscripciones\/ListaInscripciones.php.html#163\">App\\Livewire\\Inscripciones\\ListaInscripciones::eliminarInscripcion<\/a>"],[100,1,"<a href=\"Livewire\/Inscripciones\/ListaInscripciones.php.html#169\">App\\Livewire\\Inscripciones\\ListaInscripciones::resetFilters<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#34\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::rules<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#48\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::create<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#55\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::edit<\/a>"],[0,2,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#68\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::store<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#86\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::delete<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#92\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::openModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#97\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::closeModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#103\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::resetInputFields<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#113\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::openScheduleModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#121\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::closeScheduleModal<\/a>"],[0,2,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#127\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::loadHorarios<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#137\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::saveHorario<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#159\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::deleteHorario<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#165\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::openParticipantsModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#173\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::closeParticipantsModal<\/a>"],[100,1,"<a href=\"Livewire\/ModEntrenador\/Actividades\/GestionActividades.php.html#179\">App\\Livewire\\ModEntrenador\\Actividades\\GestionActividades::render<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Calendario\/CalendarioEntrenador.php.html#15\">App\\Livewire\\ModEntrenador\\Calendario\\CalendarioEntrenador::mount<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Calendario\/CalendarioEntrenador.php.html#16\">App\\Livewire\\ModEntrenador\\Calendario\\CalendarioEntrenador::mesAnterior<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Calendario\/CalendarioEntrenador.php.html#17\">App\\Livewire\\ModEntrenador\\Calendario\\CalendarioEntrenador::mesSiguiente<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Calendario\/CalendarioEntrenador.php.html#18\">App\\Livewire\\ModEntrenador\\Calendario\\CalendarioEntrenador::irAHoy<\/a>"],[0,8,"<a href=\"Livewire\/ModEntrenador\/Calendario\/CalendarioEntrenador.php.html#20\">App\\Livewire\\ModEntrenador\\Calendario\\CalendarioEntrenador::render<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#29\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::render<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#56\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::reportarFallo<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#63\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::marcarMantenimiento<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#76\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::create<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#84\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::edit<\/a>"],[0,2,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#98\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::store<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#116\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::delete<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#122\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::closeModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Equipos\/GestionEquipos.php.html#123\">App\\Livewire\\ModEntrenador\\Equipos\\GestionEquipos::resetInputFields<\/a>"],[100,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/AsignarRutina.php.html#34\">App\\Livewire\\ModEntrenador\\Rutinas\\AsignarRutina::mount<\/a>"],[35.294117647058826,3,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/AsignarRutina.php.html#45\">App\\Livewire\\ModEntrenador\\Rutinas\\AsignarRutina::render<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/AsignarRutina.php.html#92\">App\\Livewire\\ModEntrenador\\Rutinas\\AsignarRutina::selectEstudiante<\/a>"],[0,3,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/AsignarRutina.php.html#98\">App\\Livewire\\ModEntrenador\\Rutinas\\AsignarRutina::asignar<\/a>"],[0,2,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/AsignarRutina.php.html#136\">App\\Livewire\\ModEntrenador\\Rutinas\\AsignarRutina::desasignar<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/AsignarRutina.php.html#145\">App\\Livewire\\ModEntrenador\\Rutinas\\AsignarRutina::openModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/AsignarRutina.php.html#146\">App\\Livewire\\ModEntrenador\\Rutinas\\AsignarRutina::closeModal<\/a>"],[100,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionEjercicios.php.html#24\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionEjercicios::render<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionEjercicios.php.html#37\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionEjercicios::create<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionEjercicios.php.html#44\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionEjercicios::edit<\/a>"],[0,2,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionEjercicios.php.html#56\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionEjercicios::store<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionEjercicios.php.html#71\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionEjercicios::delete<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionEjercicios.php.html#77\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionEjercicios::closeModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionEjercicios.php.html#83\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionEjercicios::resetInputFields<\/a>"],[100,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#49\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::mount<\/a>"],[100,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#54\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::render<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#68\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::create<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#75\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::openModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#77\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::closeModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#79\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::resetInputFields<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#83\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::edit<\/a>"],[0,2,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#94\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::store<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#108\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::delete<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#116\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::openDetailsModal<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#126\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::closeDetailsModal<\/a>"],[0,2,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#132\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::loadDetalles<\/a>"],[0,2,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#142\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::addEjercicio<\/a>"],[0,1,"<a href=\"Livewire\/ModEntrenador\/Rutinas\/GestionRutinas.php.html#177\">App\\Livewire\\ModEntrenador\\Rutinas\\GestionRutinas::removeEjercicio<\/a>"],[100,1,"<a href=\"Livewire\/ModEstudiante\/Calendario\/MiCalendario.php.html#16\">App\\Livewire\\ModEstudiante\\Calendario\\MiCalendario::mount<\/a>"],[0,1,"<a href=\"Livewire\/ModEstudiante\/Calendario\/MiCalendario.php.html#17\">App\\Livewire\\ModEstudiante\\Calendario\\MiCalendario::mesAnterior<\/a>"],[0,1,"<a href=\"Livewire\/ModEstudiante\/Calendario\/MiCalendario.php.html#18\">App\\Livewire\\ModEstudiante\\Calendario\\MiCalendario::mesSiguiente<\/a>"],[0,1,"<a href=\"Livewire\/ModEstudiante\/Calendario\/MiCalendario.php.html#19\">App\\Livewire\\ModEstudiante\\Calendario\\MiCalendario::irAHoy<\/a>"],[46.42857142857143,14,"<a href=\"Livewire\/ModEstudiante\/Calendario\/MiCalendario.php.html#21\">App\\Livewire\\ModEstudiante\\Calendario\\MiCalendario::render<\/a>"],[50,3,"<a href=\"Livewire\/ModEstudiante\/Dashboard\/Dashboard.php.html#10\">App\\Livewire\\ModEstudiante\\Dashboard\\Dashboard::mount<\/a>"],[100,1,"<a href=\"Livewire\/ModEstudiante\/Dashboard\/Dashboard.php.html#23\">App\\Livewire\\ModEstudiante\\Dashboard\\Dashboard::render<\/a>"],[100,1,"<a href=\"Livewire\/ModEstudiante\/Historial\/MiHistorial.php.html#19\">App\\Livewire\\ModEstudiante\\Historial\\MiHistorial::mount<\/a>"],[96,1,"<a href=\"Livewire\/ModEstudiante\/Historial\/MiHistorial.php.html#25\">App\\Livewire\\ModEstudiante\\Historial\\MiHistorial::render<\/a>"],[100,3,"<a href=\"Livewire\/ModEstudiante\/Reservas\/MisReservas.php.html#16\">App\\Livewire\\ModEstudiante\\Reservas\\MisReservas::reservar<\/a>"],[100,2,"<a href=\"Livewire\/ModEstudiante\/Reservas\/MisReservas.php.html#53\">App\\Livewire\\ModEstudiante\\Reservas\\MisReservas::cancelar<\/a>"],[19.230769230769234,6,"<a href=\"Livewire\/ModEstudiante\/Reservas\/MisReservas.php.html#71\">App\\Livewire\\ModEstudiante\\Reservas\\MisReservas::render<\/a>"],[33.33333333333333,5,"<a href=\"Livewire\/ModEstudiante\/Rutinas\/MisRutinas.php.html#17\">App\\Livewire\\ModEstudiante\\Rutinas\\MisRutinas::render<\/a>"],[0,1,"<a href=\"Livewire\/Reportes\/ReportesAsistencias.php.html#29\">App\\Livewire\\Reportes\\ReportesAsistencias::resetFilters<\/a>"],[100,8,"<a href=\"Livewire\/Reportes\/ReportesAsistencias.php.html#38\">App\\Livewire\\Reportes\\ReportesAsistencias::downloadPdf<\/a>"],[62.96296296296296,3,"<a href=\"Livewire\/Reportes\/ReportesAsistencias.php.html#90\">App\\Livewire\\Reportes\\ReportesAsistencias::getFilteredMovimientos<\/a>"],[100,1,"<a href=\"Livewire\/Reportes\/ReportesAsistencias.php.html#151\">App\\Livewire\\Reportes\\ReportesAsistencias::render<\/a>"],[100,1,"<a href=\"Livewire\/Users\/UserTable.php.html#36\">App\\Livewire\\Users\\UserTable::mount<\/a>"],[68.18181818181817,1,"<a href=\"Livewire\/Users\/UserTable.php.html#42\">App\\Livewire\\Users\\UserTable::render<\/a>"],[0,1,"<a href=\"Livewire\/Users\/UserTable.php.html#71\">App\\Livewire\\Users\\UserTable::create<\/a>"],[0,1,"<a href=\"Livewire\/Users\/UserTable.php.html#78\">App\\Livewire\\Users\\UserTable::edit<\/a>"],[0,4,"<a href=\"Livewire\/Users\/UserTable.php.html#99\">App\\Livewire\\Users\\UserTable::save<\/a>"],[0,2,"<a href=\"Livewire\/Users\/UserTable.php.html#138\">App\\Livewire\\Users\\UserTable::deleteRow<\/a>"],[0,1,"<a href=\"Livewire\/Users\/UserTable.php.html#147\">App\\Livewire\\Users\\UserTable::resetInputFields<\/a>"],[0,1,"<a href=\"Models\/Actividad.php.html#15\">App\\Models\\Actividad::entrenador<\/a>"],[0,1,"<a href=\"Models\/Actividad.php.html#16\">App\\Models\\Actividad::horarios<\/a>"],[100,1,"<a href=\"Models\/Actividad.php.html#18\">App\\Models\\Actividad::reservas<\/a>"],[0,1,"<a href=\"Models\/AsignacionRutina.php.html#29\">App\\Models\\AsignacionRutina::estudiante<\/a>"],[0,1,"<a href=\"Models\/AsignacionRutina.php.html#34\">App\\Models\\AsignacionRutina::rutina<\/a>"],[0,1,"<a href=\"Models\/AsignacionRutina.php.html#39\">App\\Models\\AsignacionRutina::entrenador<\/a>"],[0,1,"<a href=\"Models\/Asistencia.php.html#20\">App\\Models\\Asistencia::estudiante<\/a>"],[0,4,"<a href=\"Models\/Asistencia.php.html#25\">App\\Models\\Asistencia::getInitialsAttribute<\/a>"],[0,1,"<a href=\"Models\/Ejercicio.php.html#19\">App\\Models\\Ejercicio::rutinas<\/a>"],[100,1,"<a href=\"Models\/Estudiante.php.html#23\">App\\Models\\Estudiante::user<\/a>"],[0,1,"<a href=\"Models\/Estudiante.php.html#28\">App\\Models\\Estudiante::asistencias<\/a>"],[0,1,"<a href=\"Models\/Estudiante.php.html#33\">App\\Models\\Estudiante::movimientos<\/a>"],[100,1,"<a href=\"Models\/Estudiante.php.html#39\">App\\Models\\Estudiante::escuela<\/a>"],[0,1,"<a href=\"Models\/Estudiante.php.html#44\">App\\Models\\Estudiante::semestres<\/a>"],[100,1,"<a href=\"Models\/Estudiante.php.html#49\">App\\Models\\Estudiante::inscripciones<\/a>"],[100,4,"<a href=\"Models\/Estudiante.php.html#54\">App\\Models\\Estudiante::getInitialsAttribute<\/a>"],[100,4,"<a href=\"Models\/Estudiante.php.html#74\">App\\Models\\Estudiante::booted<\/a>"],[100,1,"<a href=\"Models\/HorarioActividad.php.html#29\">App\\Models\\HorarioActividad::actividad<\/a>"],[0,1,"<a href=\"Models\/HorarioActividad.php.html#35\">App\\Models\\HorarioActividad::reservas<\/a>"],[100,1,"<a href=\"Models\/Inscripcion.php.html#21\">App\\Models\\Inscripcion::estudiante<\/a>"],[100,1,"<a href=\"Models\/Inscripcion.php.html#27\">App\\Models\\Inscripcion::semestre<\/a>"],[100,1,"<a href=\"Models\/MovimientoAsistencia.php.html#27\">App\\Models\\MovimientoAsistencia::estudiante<\/a>"],[100,1,"<a href=\"Models\/MovimientoAsistencia.php.html#32\">App\\Models\\MovimientoAsistencia::semestre<\/a>"],[0,1,"<a href=\"Models\/Reserva.php.html#26\">App\\Models\\Reserva::estudiante<\/a>"],[0,1,"<a href=\"Models\/Reserva.php.html#34\">App\\Models\\Reserva::horario<\/a>"],[0,1,"<a href=\"Models\/Role.php.html#17\">App\\Models\\Role::users<\/a>"],[0,1,"<a href=\"Models\/Rutina.php.html#15\">App\\Models\\Rutina::entrenador<\/a>"],[100,1,"<a href=\"Models\/Rutina.php.html#21\">App\\Models\\Rutina::detalles<\/a>"],[0,1,"<a href=\"Models\/Rutina.php.html#27\">App\\Models\\Rutina::ejercicios<\/a>"],[0,1,"<a href=\"Models\/RutinaEjercicio.php.html#23\">App\\Models\\RutinaEjercicio::ejercicio<\/a>"],[0,1,"<a href=\"Models\/Semestre.php.html#16\">App\\Models\\Semestre::estudiantes<\/a>"],[0,1,"<a href=\"Models\/Semestre.php.html#19\">App\\Models\\Semestre::inscripciones<\/a>"],[100,1,"<a href=\"Models\/User.php.html#43\">App\\Models\\User::casts<\/a>"],[100,1,"<a href=\"Models\/User.php.html#54\">App\\Models\\User::role<\/a>"],[100,1,"<a href=\"Models\/User.php.html#62\">App\\Models\\User::estudiante<\/a>"],[100,1,"<a href=\"Models\/User.php.html#70\">App\\Models\\User::esAdmin<\/a>"],[100,1,"<a href=\"Models\/User.php.html#75\">App\\Models\\User::esEntrenador<\/a>"],[100,1,"<a href=\"Models\/User.php.html#80\">App\\Models\\User::esEstudiante<\/a>"],[100,7,"<a href=\"Models\/User.php.html#85\">App\\Models\\User::getInitialsAttribute<\/a>"],[100,5,"<a href=\"Models\/User.php.html#108\">App\\Models\\User::booted<\/a>"],[100,1,"<a href=\"Providers\/AppServiceProvider.php.html#12\">App\\Providers\\AppServiceProvider::register<\/a>"],[100,1,"<a href=\"Providers\/AppServiceProvider.php.html#20\">App\\Providers\\AppServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/VoltServiceProvider.php.html#13\">App\\Providers\\VoltServiceProvider::register<\/a>"],[100,1,"<a href=\"Providers\/VoltServiceProvider.php.html#21\">App\\Providers\\VoltServiceProvider::boot<\/a>"],[100,1,"<a href=\"View\/Components\/AppLayout.php.html#13\">App\\View\\Components\\AppLayout::render<\/a>"],[0,1,"<a href=\"View\/Components\/GuestLayout.php.html#13\">App\\View\\Components\\GuestLayout::render<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>
